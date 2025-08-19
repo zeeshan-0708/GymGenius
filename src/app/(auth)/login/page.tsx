@@ -11,6 +11,7 @@ import { auth, googleProvider } from '@/lib/firebase';
 import { signInWithPopup, signInWithEmailAndPassword } from 'firebase/auth';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Loader2 } from 'lucide-react';
 
 
 export default function LoginPage() {
@@ -19,8 +20,10 @@ export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
 
   const handleGoogleSignIn = async () => {
+    setIsGoogleLoading(true);
     try {
       await signInWithPopup(auth, googleProvider);
       toast({
@@ -34,6 +37,8 @@ export default function LoginPage() {
         title: 'Google Sign-In Failed',
         description: error.message,
       });
+    } finally {
+        setIsGoogleLoading(false);
     }
   };
   
@@ -75,7 +80,8 @@ export default function LoginPage() {
           </CardHeader>
           <CardContent>
              <div className="space-y-4">
-               <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isLoading}>
+               <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isLoading || isGoogleLoading}>
+                {isGoogleLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                 Sign in with Google
               </Button>
 
@@ -100,7 +106,7 @@ export default function LoginPage() {
                   required 
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  disabled={isLoading}
+                  disabled={isLoading || isGoogleLoading}
                 />
               </div>
               <div className="space-y-2">
@@ -116,10 +122,11 @@ export default function LoginPage() {
                   required 
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  disabled={isLoading}
+                  disabled={isLoading || isGoogleLoading}
                 />
               </div>
-              <Button type="submit" className="w-full" disabled={isLoading}>
+              <Button type="submit" className="w-full" disabled={isLoading || isGoogleLoading}>
+                {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                 Sign In
               </Button>
             </form>

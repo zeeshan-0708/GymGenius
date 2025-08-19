@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { auth, googleProvider } from '@/lib/firebase';
 import { createUserWithEmailAndPassword, signInWithPopup, updateProfile } from 'firebase/auth';
+import { Loader2 } from 'lucide-react';
 
 
 export default function SignupPage() {
@@ -20,8 +21,10 @@ export default function SignupPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
 
   const handleGoogleSignIn = async () => {
+    setIsGoogleLoading(true);
     try {
       await signInWithPopup(auth, googleProvider);
       toast({
@@ -35,6 +38,8 @@ export default function SignupPage() {
         title: 'Google Sign-In Failed',
         description: error.message,
       });
+    } finally {
+        setIsGoogleLoading(false);
     }
   };
 
@@ -79,7 +84,8 @@ export default function SignupPage() {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-                 <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isLoading}>
+                 <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isLoading || isGoogleLoading}>
+                    {isGoogleLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                     Sign up with Google
                   </Button>
                   <div className="relative">
@@ -101,7 +107,7 @@ export default function SignupPage() {
                         required 
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        disabled={isLoading}
+                        disabled={isLoading || isGoogleLoading}
                       />
                   </div>
                   <div className="space-y-2">
@@ -113,7 +119,7 @@ export default function SignupPage() {
                       required 
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      disabled={isLoading}
+                      disabled={isLoading || isGoogleLoading}
                     />
                   </div>
                   <div className="space-y-2">
@@ -124,10 +130,11 @@ export default function SignupPage() {
                       required 
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      disabled={isLoading}
+                      disabled={isLoading || isGoogleLoading}
                     />
                   </div>
-                  <Button type="submit" className="w-full" disabled={isLoading}>
+                  <Button type="submit" className="w-full" disabled={isLoading || isGoogleLoading}>
+                    {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                     Create Account
                   </Button>
               </form>
