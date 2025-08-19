@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Logo } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, LayoutDashboard, PlusSquare, LineChart, User, Search } from 'lucide-react';
+import { Menu, LayoutDashboard, PlusSquare, LineChart, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navItems = [
@@ -37,26 +37,26 @@ export function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-50 flex h-16 items-center gap-4 border-b bg-primary px-4 md:px-6">
-       <Link href="/dashboard" className="flex items-center gap-2 font-semibold text-primary-foreground">
-        <Logo className="h-6 w-6" />
+    <header className="sticky top-0 z-50 flex h-20 items-center gap-4 border-b bg-primary px-4 md:px-6">
+       <Link href="/dashboard" className="flex items-center gap-2 font-semibold text-primary-foreground text-xl">
+        <Logo className="h-7 w-7" />
         <span className="">Gym Genius</span>
       </Link>
       
       <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
           <div className="ml-auto flex-1 sm:flex-initial">
-            <nav className="hidden md:flex items-center gap-2">
+            <nav className="hidden md:flex items-center gap-3">
                 {navItems.map((item) => (
                     <Link
                         key={item.href}
                         href={item.href}
                         title={item.label}
                         className={cn(
-                            'flex h-9 w-9 items-center justify-center rounded-lg text-primary-foreground transition-colors hover:text-primary-foreground/80',
+                            'flex h-10 w-10 items-center justify-center rounded-lg text-primary-foreground transition-colors hover:text-primary-foreground/80',
                             pathname === item.href ? 'bg-primary/20' : ''
                         )}
                         >
-                        <item.icon className="h-5 w-5" />
+                        <item.icon className="h-6 w-6" />
                         <span className="sr-only">{item.label}</span>
                     </Link>
                 ))}
@@ -65,8 +65,8 @@ export function Header() {
 
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="shrink-0 md:hidden ml-auto hover:bg-primary/90 text-primary-foreground">
-                <Menu className="h-5 w-5" />
+              <Button variant="ghost" size="icon" className="shrink-0 md:hidden ml-auto hover:bg-primary/90 text-primary-foreground h-10 w-10">
+                <Menu className="h-6 w-6" />
                 <span className="sr-only">Toggle navigation menu</span>
               </Button>
             </SheetTrigger>
