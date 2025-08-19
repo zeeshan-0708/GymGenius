@@ -57,8 +57,8 @@ export default function SignupPage() {
     
     try {
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-        const user = userCredential.user;
-        await updateProfile(user, { displayName: name });
+        await updateProfile(userCredential.user, { displayName: name });
+        
         toast({
             title: 'Account Created',
             description: 'Welcome to Gym Genius!',
