@@ -4,23 +4,31 @@ import { useWorkouts } from '@/hooks/use-workouts';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 
+// Conversion factor from kg to lbs
+const KG_TO_LBS = 2.20462;
+
 export function ProgressSummaryCard() {
   const { workouts, isLoaded } = useWorkouts();
 
-  const totalWorkouts = workouts.length;
-  const totalVolume = workouts.reduce((total, workout) => {
-    return total + workout.exercises.reduce((workoutTotal, ex) => {
+  const calculateVolumeInLbs = (workout: (typeof workouts)[0]) => {
+     return workout.exercises.reduce((workoutTotal, ex) => {
       return workoutTotal + ex.sets.reduce((exTotal, set) => {
-        return exTotal + (set.reps * set.weight);
+        const weightInLbs = set.unit === 'kg' ? set.weight * KG_TO_LBS : set.weight;
+        return exTotal + (set.reps * weightInLbs);
       }, 0);
     }, 0);
+  }
+
+  const totalWorkouts = workouts.length;
+  const totalVolume = workouts.reduce((total, workout) => {
+    return total + calculateVolumeInLbs(workout);
   }, 0);
   
   const lastTwoWorkouts = workouts.slice(0, 2);
   let volumeChange = 0;
   if(lastTwoWorkouts.length === 2) {
-      const lastVolume = lastTwoWorkouts[0].exercises.reduce((acc, ex) => acc + ex.sets.reduce((setAcc, set) => setAcc + set.reps * set.weight, 0), 0);
-      const prevVolume = lastTwoWorkouts[1].exercises.reduce((acc, ex) => acc + ex.sets.reduce((setAcc, set) => setAcc + set.reps * set.weight, 0), 0);
+      const lastVolume = calculateVolumeInLbs(lastTwoWorkouts[0]);
+      const prevVolume = calculateVolumeInLbs(lastTwoWorkouts[1]);
       if(prevVolume > 0) {
         volumeChange = Math.round(((lastVolume - prevVolume) / prevVolume) * 100);
       }
@@ -54,7 +62,7 @@ export function ProgressSummaryCard() {
         </div>
         <div className="flex justify-between items-center">
             <span className="text-muted-foreground">Lifetime Volume</span>
-            <span className="font-bold text-2xl">{totalVolume.toLocaleString()} lbs</span>
+            <span className="font-bold text-2xl">{Math.round(totalVolume).toLocaleString()} lbs</span>
         </div>
         {workouts.length >= 2 && (
              <div className="flex items-center text-sm">

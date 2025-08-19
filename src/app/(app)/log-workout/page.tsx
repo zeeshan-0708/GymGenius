@@ -11,6 +11,7 @@ import type { Exercise, SetData, Workout } from '@/lib/types';
 import { useWorkouts } from '@/hooks/use-workouts';
 import { generateWorkoutAnalysisAction } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export default function LogWorkoutPage() {
   const router = useRouter();
@@ -27,7 +28,7 @@ export default function LogWorkoutPage() {
         id: `ex-${Date.now()}`,
         name: '',
         bodyPart: '',
-        sets: [{ id: `set-${Date.now()}`, reps: 0, weight: 0 }],
+        sets: [{ id: `set-${Date.now()}`, reps: 0, weight: 0, unit: 'lbs' }],
       },
     ]);
   };
@@ -50,7 +51,7 @@ export default function LogWorkoutPage() {
         ex.id === exerciseId
           ? {
               ...ex,
-              sets: [...ex.sets, { id: `set-${Date.now()}`, reps: 0, weight: 0 }],
+              sets: [...ex.sets, { id: `set-${Date.now()}`, reps: 0, weight: 0, unit: 'lbs' }],
             }
           : ex
       )
@@ -74,7 +75,7 @@ export default function LogWorkoutPage() {
           ? {
               ...ex,
               sets: ex.sets.map((set) =>
-                set.id === setId ? { ...set, [field]: Number(value) } : set
+                set.id === setId ? { ...set, [field]: field === 'unit' ? value : Number(value) } : set
               ),
             }
           : ex
@@ -169,30 +170,41 @@ export default function LogWorkoutPage() {
               </div>
               {/* Sets */}
               <div className="space-y-2">
+                <div className="hidden md:grid md:grid-cols-4 gap-2 items-center">
+                    <Label>Reps</Label>
+                    <Label>Weight</Label>
+                    <Label>Unit</Label>
+                    <Label className="sr-only">Remove</Label>
+                </div>
                 {exercise.sets.map((set, setIndex) => (
-                  <div key={set.id} className="grid grid-cols-3 md:grid-cols-[1fr_1fr_1fr_auto] gap-2 items-center">
+                  <div key={set.id} className="grid grid-cols-3 md:grid-cols-4 gap-2 items-center">
                     <Label className="md:hidden col-span-3">Set {setIndex + 1}</Label>
-                    <div>
-                      <Label htmlFor={`set-reps-${set.id}`} className="hidden md:block">Reps</Label>
-                      <Input
-                        id={`set-reps-${set.id}`}
-                        type="number"
-                        placeholder="Reps"
-                        value={set.reps}
-                        onChange={(e) => updateSet(exercise.id, set.id, 'reps', e.target.value)}
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor={`set-weight-${set.id}`} className="hidden md:block">Weight (lbs)</Label>
-                      <Input
-                        id={`set-weight-${set.id}`}
-                        type="number"
-                        placeholder="Weight"
-                        value={set.weight}
-                        onChange={(e) => updateSet(exercise.id, set.id, 'weight', e.target.value)}
-                      />
-                    </div>
-                    <div className="hidden md:block"></div>
+                    <Input
+                      id={`set-reps-${set.id}`}
+                      type="number"
+                      placeholder="Reps"
+                      value={set.reps}
+                      onChange={(e) => updateSet(exercise.id, set.id, 'reps', e.target.value)}
+                    />
+                    <Input
+                      id={`set-weight-${set.id}`}
+                      type="number"
+                      placeholder="Weight"
+                      value={set.weight}
+                      onChange={(e) => updateSet(exercise.id, set.id, 'weight', e.target.value)}
+                    />
+                     <Select
+                        value={set.unit}
+                        onValueChange={(value: 'lbs' | 'kg') => updateSet(exercise.id, set.id, 'unit', value)}
+                      >
+                        <SelectTrigger id={`set-unit-${set.id}`}>
+                          <SelectValue placeholder="Unit" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="lbs">lbs</SelectItem>
+                          <SelectItem value="kg">kg</SelectItem>
+                        </SelectContent>
+                      </Select>
                     <Button
                       variant="ghost"
                       size="icon"

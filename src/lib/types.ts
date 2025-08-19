@@ -2,6 +2,7 @@ export interface SetData {
   id: string;
   reps: number;
   weight: number;
+  unit: 'lbs' | 'kg';
 }
 
 export interface Exercise {

@@ -7,6 +7,8 @@ import { Bar, BarChart, XAxis, YAxis, CartesianGrid } from 'recharts';
 import { useWorkouts } from '@/hooks/use-workouts';
 import { Skeleton } from '../ui/skeleton';
 
+const KG_TO_LBS = 2.20462;
+
 export function ProgressCharts() {
   const { workouts, isLoaded } = useWorkouts();
 
@@ -14,7 +16,10 @@ export function ProgressCharts() {
     return workouts
       .map(workout => {
         const totalVolume = workout.exercises.reduce((acc, ex) => {
-          return acc + ex.sets.reduce((setAcc, set) => setAcc + set.reps * set.weight, 0);
+          return acc + ex.sets.reduce((setAcc, set) => {
+            const weightInLbs = set.unit === 'kg' ? set.weight * KG_TO_LBS : set.weight;
+            return setAcc + set.reps * weightInLbs;
+          }, 0);
         }, 0);
         return {
           date: new Date(workout.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
@@ -64,7 +69,7 @@ export function ProgressCharts() {
       <CardHeader>
         <CardTitle>Total Workout Volume Over Time</CardTitle>
         <CardDescription>
-          This chart shows the total weight lifted (sets x reps x weight) per workout.
+          This chart shows the total weight lifted (in lbs) per workout.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -78,7 +83,7 @@ export function ProgressCharts() {
               axisLine={false}
             />
             <YAxis
-              tickFormatter={(value) => `${value / 1000}k`}
+              tickFormatter={(value) => `${Math.round(Number(value) / 1000)}k`}
             />
             <ChartTooltip content={<ChartTooltipContent />} />
             <Bar dataKey="totalVolume" fill="var(--color-totalVolume)" radius={4} />

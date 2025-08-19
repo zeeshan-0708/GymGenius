@@ -9,7 +9,7 @@ export async function generateWorkoutAnalysisAction(workout: Workout) {
   const workoutDetails = workout.exercises
     .map(
       (ex) =>
-        `${ex.name}: ${ex.sets.map((set) => `${set.reps} reps at ${set.weight}lbs`).join(', ')}`
+        `${ex.name}: ${ex.sets.map((set) => `${set.reps} reps at ${set.weight}${set.unit}`).join(', ')}`
     )
     .join('\n');
 
