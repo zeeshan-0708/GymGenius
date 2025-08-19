@@ -13,7 +13,7 @@ export interface Exercise {
 }
 
 export interface Workout {
-  id: string;
+  id:string;
   date: string;
   exercises: Exercise[];
   analysis?: string;

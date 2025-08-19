@@ -70,15 +70,10 @@ export default function SignUpPage() {
     }
   };
 
-  if (!isAuthLoaded) {
-    return <div className="flex justify-center items-center h-screen"><Loader2 className="h-8 w-8 animate-spin" /></div>;
-  }
-  
-  if(isAuthLoaded && user) {
+  if (!isAuthLoaded || (isAuthLoaded && user)) {
      router.push('/dashboard');
      return <div className="flex justify-center items-center h-screen"><Loader2 className="h-8 w-8 animate-spin" /></div>;
   }
-
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">

@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
 import { useState, useEffect } from 'react';
 import { CircularProgress } from '@/components/ui/circular-progress';
-import { useRouter } from 'next/navigation';
+import { useRouter, notFound } from 'next/navigation';
 
 const workoutDetails = {
     'lower-body': {
@@ -46,16 +46,7 @@ export default function WorkoutDetailPage({ params }: { params: { slug: string }
     const [isPlaying, setIsPlaying] = useState(false);
     
     if (!workout) {
-        return (
-            <div className="flex items-center justify-center h-full p-6">
-                <Card className="bg-secondary">
-                    <CardContent className="p-6">
-                       <p>Workout not found.</p>
-                       <Link href="/dashboard"><Button className="mt-4">Go Back</Button></Link>
-                    </CardContent>
-                </Card>
-            </div>
-        )
+        notFound();
     }
 
     const totalRounds = workout.rounds.length;
@@ -95,7 +86,7 @@ export default function WorkoutDetailPage({ params }: { params: { slug: string }
                          alt={currentRound.name}
                          width={150}
                          height={150}
-                         className="rounded-full object-cover w-24 h-24 border-4 border-secondary"
+                         className="rounded-full object-cover w-36 h-36 border-4 border-secondary"
                          data-ai-hint={currentRound.dataAiHint} 
                         />
                     </div>

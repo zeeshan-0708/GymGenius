@@ -10,7 +10,7 @@ import {
 import { auth, googleProvider } from './firebase';
 import type { LoginForm, SignUpForm } from './types';
 
-export const signInWithEmail = async ({ email, password = '' }: LoginForm) => {
+export const signInWithEmail = async ({ email, password }: LoginForm) => {
   if (!password) {
     throw new Error('Password is required.');
   }
@@ -22,7 +22,7 @@ export const signInWithEmail = async ({ email, password = '' }: LoginForm) => {
   }
 };
 
-export const signUpWithEmail = async ({ name, email, password = '' }: SignUpForm) => {
+export const signUpWithEmail = async ({ name, email, password }: SignUpForm) => {
   if (!password) {
     throw new Error('Password is required.');
   }

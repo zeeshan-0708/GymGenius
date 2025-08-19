@@ -66,11 +66,7 @@ export default function LoginPage() {
     }
   };
   
-  if (!isAuthLoaded) {
-    return <div className="flex justify-center items-center h-screen"><Loader2 className="h-8 w-8 animate-spin" /></div>;
-  }
-
-  if(isAuthLoaded && user) {
+  if (!isAuthLoaded || (isAuthLoaded && user)) {
      router.push('/dashboard');
      return <div className="flex justify-center items-center h-screen"><Loader2 className="h-8 w-8 animate-spin" /></div>;
   }

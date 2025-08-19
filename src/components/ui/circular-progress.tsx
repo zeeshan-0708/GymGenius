@@ -8,37 +8,37 @@ interface CircularProgressProps extends React.SVGProps<SVGSVGElement> {
 }
 
 const CircularProgress = ({ progress, className, ...props }: CircularProgressProps) => {
-  const radius = 45;
+  const radius = 52;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (progress / 100) * circumference;
 
   return (
     <svg
-      className={cn("w-64 h-64", className)}
-      viewBox="0 0 100 100"
+      className={cn("w-48 h-48", className)}
+      viewBox="0 0 120 120"
       {...props}
     >
       <circle
         className="text-secondary"
-        strokeWidth="8"
+        strokeWidth="10"
         stroke="currentColor"
         fill="transparent"
         r={radius}
-        cx="50"
-        cy="50"
+        cx="60"
+        cy="60"
       />
       <circle
         className="text-primary"
-        strokeWidth="8"
+        strokeWidth="10"
         strokeDasharray={circumference}
         strokeDashoffset={offset}
         strokeLinecap="round"
         stroke="currentColor"
         fill="transparent"
         r={radius}
-        cx="50"
-        cy="50"
-        transform="rotate(-90 50 50)"
+        cx="60"
+        cy="60"
+        transform="rotate(-90 60 60)"
         style={{ transition: 'stroke-dashoffset 0.5s ease-out' }}
       />
     </svg>
