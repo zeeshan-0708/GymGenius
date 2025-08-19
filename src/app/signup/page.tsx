@@ -19,6 +19,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
+import { useEffect } from 'react';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
@@ -41,6 +42,12 @@ export default function SignUpPage() {
       password: '',
     },
   });
+
+  useEffect(() => {
+    if (isAuthLoaded && user) {
+      router.push('/dashboard');
+    }
+  }, [isAuthLoaded, user, router]);
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
@@ -71,7 +78,6 @@ export default function SignUpPage() {
   };
 
   if (!isAuthLoaded || (isAuthLoaded && user)) {
-     router.push('/dashboard');
      return <div className="flex justify-center items-center h-screen"><Loader2 className="h-8 w-8 animate-spin" /></div>;
   }
 
