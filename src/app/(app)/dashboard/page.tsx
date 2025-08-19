@@ -7,6 +7,8 @@ import { FilePlus2, Telescope } from 'lucide-react';
 import { useWorkouts } from '@/hooks/use-workouts';
 import { WorkoutAnalysisCard } from '@/components/dashboard/workout-analysis-card';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ProgressSummaryCard } from '@/components/dashboard/progress-summary-card';
+import { WorkoutTutorials } from '@/components/dashboard/workout-tutorials';
 
 export default function DashboardPage() {
   const { workouts, isLoaded } = useWorkouts();
@@ -14,14 +16,15 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <main className="flex-1 p-4 md:p-6 lg:p-8 grid gap-8">
-        <div className="max-w-4xl mx-auto w-full">
+      <main className="flex-1 p-4 md:p-6 lg:p-8">
+        <div className="max-w-6xl mx-auto w-full space-y-8">
+          <div>
             <h1 className="text-3xl font-bold tracking-tight mb-6">Dashboard</h1>
-            <div className="grid md:grid-cols-2 gap-6">
-              <Card>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <Card className="lg:col-span-1">
                 <CardHeader>
                   <CardTitle>Log a New Workout</CardTitle>
-                  <CardDescription>Start tracking your next gym session to see your progress.</CardDescription>
+                  <CardDescription>Start tracking your next gym session.</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <Button asChild>
@@ -32,23 +35,25 @@ export default function DashboardPage() {
                   </Button>
                 </CardContent>
               </Card>
-              <Card>
+              <Card className="lg:col-span-1">
                 <CardHeader>
-                  <CardTitle>View Your Progress</CardTitle>
-                  <CardDescription>Analyze your performance and get AI-powered insights.</CardDescription>
+                  <CardTitle>View Full Progress</CardTitle>
+                  <CardDescription>Analyze your performance in detail.</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <Button asChild variant="secondary">
                     <Link href="/progress">
                       <Telescope className="mr-2" />
-                      See Progress
+                      See All Progress
                     </Link>
                   </Button>
                 </CardContent>
               </Card>
+               <ProgressSummaryCard />
             </div>
+          </div>
 
-            <div className="mt-8">
+          <div>
               <h2 className="text-2xl font-bold tracking-tight mb-4">Latest Workout Analysis</h2>
               {!isLoaded ? (
                 <Card>
@@ -78,7 +83,13 @@ export default function DashboardPage() {
                   </CardContent>
                 </Card>
               )}
-            </div>
+          </div>
+          
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight mb-4">Workout Tutorials</h2>
+            <WorkoutTutorials />
+          </div>
+
         </div>
       </main>
     </div>
