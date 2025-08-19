@@ -1,12 +1,13 @@
 
 'use client';
 import { Button } from '@/components/ui/button';
-import { Progress } from '@/components/ui/progress';
-import { ChevronLeft, Clock, Flame, Play, CheckCircle } from 'lucide-react';
+import { ChevronLeft, Play, Pause, SkipForward, SkipBack } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { CircularProgress } from '@/components/ui/circular-progress';
+import { useRouter } from 'next/navigation';
 
 const workoutDetails = {
     'lower-body': {
@@ -18,7 +19,7 @@ const workoutDetails = {
         description: "A quick and effective workout to strengthen your lower body.",
         rounds: [
             { name: 'Jumping Jacks', duration: '00:30', image: 'https://placehold.co/100x100.png', dataAiHint: 'jumping jack' },
-            { name: 'Squats', duration: '00:30', image: 'https://placehold.co/100x100.png', dataAiHint: 'squats' },
+            { name: 'Squats', duration: '00:45', image: 'https://placehold.co/100x100.png', dataAiHint: 'squats' },
             { name: 'Backward Lunge', duration: '00:30', image: 'https://placehold.co/100x100.png', dataAiHint: 'lunge' }
         ]
     },
@@ -38,9 +39,12 @@ const workoutDetails = {
 }
 
 export default function WorkoutDetailPage({ params }: { params: { slug: string } }) {
-    const [isComplete, setIsComplete] = useState(false);
+    const router = useRouter();
     const workout = workoutDetails[params.slug as keyof typeof workoutDetails];
-
+    
+    const [currentRoundIndex, setCurrentRoundIndex] = useState(0);
+    const [isPlaying, setIsPlaying] = useState(false);
+    
     if (!workout) {
         return (
             <div className="flex items-center justify-center h-full p-6">
@@ -54,70 +58,67 @@ export default function WorkoutDetailPage({ params }: { params: { slug: string }
         )
     }
 
-    if (isComplete) {
-        return (
-            <div className="flex flex-col items-center justify-center h-screen bg-background p-6 text-center">
-                 <CheckCircle className="text-primary w-24 h-24 mb-6" />
-                <h1 className="text-3xl font-bold mb-2">Workout Complete!</h1>
-                <p className="text-muted-foreground mb-4">Streak: 10 days</p>
-                
-                <Card className="bg-secondary p-6 w-full max-w-sm text-left">
-                    <CardContent className="space-y-4">
-                       <h2 className="text-xl font-bold text-center mb-4">Overall Progress</h2>
-                       <div className="flex justify-between">
-                            <p className="text-muted-foreground">Exercise Completed:</p>
-                            <p className="font-bold">{workout.rounds.length}</p>
-                       </div>
-                        <div className="flex justify-between">
-                            <p className="text-muted-foreground">Duration:</p>
-                            <p className="font-bold">{workout.time}</p>
-                       </div>
-                        <div className="flex justify-between">
-                            <p className="text-muted-foreground">Calories burned:</p>
-                            <p className="font-bold">{workout.calories}</p>
-                       </div>
-                    </CardContent>
-                </Card>
+    const totalRounds = workout.rounds.length;
+    const progress = ((currentRoundIndex + 1) / totalRounds) * 100;
+    const currentRound = workout.rounds[currentRoundIndex];
 
-                <Link href="/dashboard" className="w-full max-w-sm mt-6">
-                    <Button size="lg" className="w-full bg-primary hover:bg-primary/90 rounded-full text-lg font-bold">
-                        Back to Dashboard
-                    </Button>
-                </Link>
-            </div>
-        )
-    }
+    const handleNext = () => {
+        if (currentRoundIndex < totalRounds - 1) {
+            setCurrentRoundIndex(currentRoundIndex + 1);
+        } else {
+            router.push(`/workout/${params.slug}/complete`);
+        }
+    };
 
+    const handlePrevious = () => {
+        if (currentRoundIndex > 0) {
+            setCurrentRoundIndex(currentRoundIndex - 1);
+        }
+    };
+    
     return (
-        <div className="bg-background text-white min-h-screen p-6">
+        <div className="bg-background text-white min-h-screen flex flex-col p-6">
             <header className="flex items-center justify-between mb-6">
                  <Link href="/dashboard" className="bg-secondary p-2 rounded-full">
                     <ChevronLeft />
                 </Link>
-                <h1 className="text-2xl font-bold">Workout</h1>
-                <div />
+                <h1 className="text-xl font-bold">{workout.title}</h1>
+                <div className="w-8" />
             </header>
 
-            <main>
-                <div className="space-y-4 mb-8">
-                    {workout.rounds.map((round, index) => (
-                        <div key={index} className="flex items-center justify-between bg-secondary p-4 rounded-lg">
-                           <div className="flex items-center">
-                                <Image src={round.image} alt={round.name} width={60} height={60} className="rounded-lg object-cover" data-ai-hint={round.dataAiHint} />
-                                <div className="ml-4">
-                                    <h3 className="font-semibold">{round.name}</h3>
-                                    <p className="text-sm text-muted-foreground">{round.duration}</p>
-                                </div>
-                           </div>
-                            <Button variant="ghost" size="icon" className="rounded-full bg-primary text-white">
-                                <Play />
-                            </Button>
-                        </div>
-                    ))}
+            <main className="flex-1 flex flex-col items-center justify-center text-center">
+                <div className="relative mb-8">
+                    <CircularProgress progress={progress} />
+                     <div className="absolute inset-0 flex items-center justify-center">
+                       <Image 
+                         src={currentRound.image}
+                         alt={currentRound.name}
+                         width={150}
+                         height={150}
+                         className="rounded-full object-cover w-24 h-24 border-4 border-secondary"
+                         data-ai-hint={currentRound.dataAiHint} 
+                        />
+                    </div>
                 </div>
 
-                <Button size="lg" className="w-full bg-primary hover:bg-primary/90 rounded-full text-lg font-bold" onClick={() => setIsComplete(true)}>
-                    Finish Workout
+                <h2 className="text-2xl font-bold">{currentRound.name}</h2>
+                <p className="text-4xl font-bold text-primary my-2">{currentRound.duration}</p>
+                <p className="text-muted-foreground">Round {currentRoundIndex + 1}/{totalRounds}</p>
+                
+                <div className="flex items-center justify-center gap-4 my-8">
+                     <Button variant="ghost" size="icon" className="w-16 h-16 rounded-full bg-secondary" onClick={handlePrevious} disabled={currentRoundIndex === 0}>
+                        <SkipBack className="h-8 w-8" />
+                    </Button>
+                     <Button variant="default" size="icon" className="w-20 h-20 rounded-full bg-primary shadow-lg" onClick={() => setIsPlaying(!isPlaying)}>
+                        {isPlaying ? <Pause className="h-10 w-10" /> : <Play className="h-10 w-10" />}
+                    </Button>
+                     <Button variant="ghost" size="icon" className="w-16 h-16 rounded-full bg-secondary" onClick={handleNext}>
+                        <SkipForward className="h-8 w-8" />
+                    </Button>
+                </div>
+
+                 <Button size="lg" className="w-full max-w-xs bg-secondary text-secondary-foreground hover:bg-secondary/80 rounded-full text-lg font-bold" onClick={handleNext}>
+                    {currentRoundIndex === totalRounds - 1 ? 'Finish Workout' : 'Skip'}
                 </Button>
             </main>
         </div>
