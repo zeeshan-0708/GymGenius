@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
@@ -24,8 +25,10 @@ export default function ProfilePage() {
   useEffect(() => {
     // Simulate loading user data
     const storedName = localStorage.getItem('gym-genius-username');
+    const storedEmail = localStorage.getItem('gym-genius-email');
     const storedAvatar = localStorage.getItem('gym-genius-avatar');
     if (storedName) setName(storedName);
+    if (storedEmail) setEmail(storedEmail);
     if (storedAvatar) setAvatar(storedAvatar);
 
     // Calculate streak
@@ -55,6 +58,7 @@ export default function ProfilePage() {
   const handleSaveChanges = (e: React.FormEvent) => {
     e.preventDefault();
     localStorage.setItem('gym-genius-username', name);
+    localStorage.setItem('gym-genius-email', email);
     localStorage.setItem('gym-genius-avatar', avatar);
     toast({
       title: 'Profile Updated',
@@ -135,8 +139,7 @@ export default function ProfilePage() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">Email Address</Label>
-                <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} disabled />
-                <p className="text-xs text-muted-foreground">Email address cannot be changed.</p>
+                <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} disabled={!isLoaded} />
               </div>
               <Button type="submit" disabled={!isLoaded}>Save Changes</Button>
             </form>
