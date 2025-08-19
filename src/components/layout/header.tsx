@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, LayoutDashboard, PlusSquare, LineChart, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { ModeToggle } from '../mode-toggle';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -44,19 +45,20 @@ export function Header() {
       </Link>
       
       <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
-          <div className="ml-auto flex-1 sm:flex-initial">
-            <nav className="hidden md:flex items-center gap-3">
+          <div className="ml-auto flex items-center gap-3">
+            <ModeToggle />
+            <nav className="hidden md:flex items-center gap-1">
                 {navItems.map((item) => (
                     <Link
                         key={item.href}
                         href={item.href}
                         title={item.label}
                         className={cn(
-                            'flex h-10 w-10 items-center justify-center rounded-lg text-primary-foreground transition-colors hover:text-primary-foreground/80',
+                            'flex h-10 w-10 items-center justify-center rounded-lg text-primary-foreground transition-colors hover:bg-primary/20',
                             pathname === item.href ? 'bg-primary/20' : ''
                         )}
                         >
-                        <item.icon className="h-6 w-6" />
+                        <item.icon className="h-5 w-5" />
                         <span className="sr-only">{item.label}</span>
                     </Link>
                 ))}
