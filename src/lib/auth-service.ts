@@ -17,8 +17,6 @@ import {
   type User,
   type Auth,
 } from 'firebase/auth';
-import type { LoginForm, SignUpForm } from '@/lib/types';
-
 
 class AuthService {
   private auth: Auth;
@@ -29,13 +27,13 @@ class AuthService {
 
   // --- Core Auth Methods ---
 
-  async signUpWithEmail({ name, email, password }: SignUpForm): Promise<User> {
+  async signUpWithEmail(name: string, email: string, password: string): Promise<User> {
     const userCredential = await createUserWithEmailAndPassword(this.auth, email, password);
     await updateProfile(userCredential.user, { displayName: name });
     return userCredential.user;
   }
   
-  async signInWithEmail({ email, password }: LoginForm): Promise<User> {
+  async signInWithEmail(email: string, password: string): Promise<User> {
     const userCredential = await signInWithEmailAndPassword(this.auth, email, password);
     return userCredential.user;
   }

@@ -32,7 +32,7 @@ export default function LoginPage() {
       toast({
         variant: 'destructive',
         title: 'Google Sign-In Failed',
-        description: error.message,
+        description: error.message || 'An unexpected error occurred.',
       });
     } finally {
         setIsGoogleLoading(false);
@@ -110,7 +110,7 @@ export default function LoginPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     disabled={isLoading || isGoogleLoading}
-                    className="pl_10"
+                    className="pl-10"
                   />
                 </div>
               </div>
