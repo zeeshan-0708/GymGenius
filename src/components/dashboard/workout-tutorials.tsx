@@ -4,19 +4,19 @@ const tutorials = [
   {
     title: 'The Perfect Squat',
     description: 'Learn the fundamentals of a safe and effective squat to build lower body strength.',
-    video: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
+    video: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
     dataAiHint: 'person squatting'
   },
   {
     title: 'Mastering the Bench Press',
     description: 'Unlock chest, shoulder, and tricep gains with proper bench press technique.',
-    video: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
+    video: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
     dataAiHint: 'person bench-pressing'
   },
   {
     title: 'Deadlift Essentials',
     description: 'A complete guide to one of the best full-body exercises for building raw strength.',
-    video: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
+    video: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsofSteel.mp4',
     dataAiHint: 'person deadlifting'
   },
 ];
