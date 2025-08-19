@@ -26,9 +26,9 @@ export default function LoginPage() {
       return;
     }
 
-    const storedUser = localStorage.getItem('gym-genius-user');
-    if (storedUser) {
-        const user = JSON.parse(storedUser);
+    const storedUserRaw = localStorage.getItem('gym-genius-user');
+    if (storedUserRaw) {
+        const user = JSON.parse(storedUserRaw);
         if (user.email === email && user.password === password) {
             localStorage.setItem('gym-genius-isLoggedIn', 'true');
             toast({
@@ -76,7 +76,7 @@ export default function LoginPage() {
               <div className="space-y-2">
                 <div className="flex items-center">
                   <Label htmlFor="password">Password</Label>
-                  <Link href="#" className="ml-auto inline-block text-sm underline">
+                  <Link href="/forgot-password" passHref className="ml-auto inline-block text-sm underline">
                     Forgot your password?
                   </Link>
                 </div>
