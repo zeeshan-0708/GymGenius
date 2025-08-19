@@ -14,8 +14,8 @@ export default function ExplorePage() {
           </p>
         </div>
 
-        <Tabs defaultValue="workout-plans">
-          <TabsList className="grid w-full grid-cols-2">
+        <Tabs defaultValue="workout-plans" className="w-full">
+          <TabsList className="grid w-full grid-cols-2 bg-secondary">
             <TabsTrigger value="workout-plans">Workout Plans</TabsTrigger>
             <TabsTrigger value="ai-coach">AI Coach</TabsTrigger>
           </TabsList>

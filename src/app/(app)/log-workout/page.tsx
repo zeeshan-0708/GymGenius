@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { PlusCircle, Trash2, Loader2, Send } from 'lucide-react';
@@ -28,7 +28,7 @@ export default function LogWorkoutPage() {
         id: `ex-${Date.now()}`,
         name: '',
         bodyPart: '',
-        sets: [{ id: `set-${Date.now()}`, reps: 0, weight: 0, unit: 'lbs' }],
+        sets: [{ id: `set-${Date.now()}`, reps: 10, weight: 50, unit: 'lbs' }],
       },
     ]);
   };
@@ -51,7 +51,7 @@ export default function LogWorkoutPage() {
         ex.id === exerciseId
           ? {
               ...ex,
-              sets: [...ex.sets, { id: `set-${Date.now()}`, reps: 0, weight: 0, unit: 'lbs' }],
+              sets: [...ex.sets, { id: `set-${Date.now()}`, reps: 10, weight: 50, unit: 'lbs' }],
             }
           : ex
       )
@@ -122,25 +122,25 @@ export default function LogWorkoutPage() {
   return (
     <main className="flex-1 p-4 md:p-6 lg:p-8">
       <div className="max-w-4xl mx-auto space-y-8">
-          <h1 className="text-3xl font-bold tracking-tight">Log New Workout</h1>
-          <Card>
+          <h1 className="text-3xl font-bold tracking-tight">Create Exercise</h1>
+          <Card className="bg-secondary">
               <CardHeader>
                   <CardTitle>Your Fitness Goal</CardTitle>
+                  <CardDescription>Describe your primary goal for this workout session.</CardDescription>
               </CardHeader>
               <CardContent>
-                  <Label htmlFor="user-goals">Describe your primary goal for this workout session.</Label>
                     <Input
                       id="user-goals"
                       value={userGoals}
                       onChange={(e) => setUserGoals(e.target.value)}
                       placeholder="e.g., Build muscle, lose fat, improve cardio"
-                      className="mt-2"
+                      className="mt-2 bg-background"
                   />
               </CardContent>
           </Card>
 
         {exercises.map((exercise, exIndex) => (
-          <Card key={exercise.id}>
+          <Card key={exercise.id} className="bg-secondary">
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>Exercise #{exIndex + 1}</CardTitle>
               <Button variant="ghost" size="icon" onClick={() => removeExercise(exercise.id)}>
@@ -156,6 +156,7 @@ export default function LogWorkoutPage() {
                     placeholder="e.g., Bench Press"
                     value={exercise.name}
                     onChange={(e) => updateExercise(exercise.id, 'name', e.target.value)}
+                    className="bg-background"
                   />
                 </div>
                 <div>
@@ -165,6 +166,7 @@ export default function LogWorkoutPage() {
                     placeholder="e.g., Chest"
                     value={exercise.bodyPart}
                     onChange={(e) => updateExercise(exercise.id, 'bodyPart', e.target.value)}
+                    className="bg-background"
                   />
                 </div>
               </div>
@@ -185,6 +187,7 @@ export default function LogWorkoutPage() {
                       placeholder="Reps"
                       value={set.reps}
                       onChange={(e) => updateSet(exercise.id, set.id, 'reps', e.target.value)}
+                      className="bg-background"
                     />
                     <Input
                       id={`set-weight-${set.id}`}
@@ -192,12 +195,13 @@ export default function LogWorkoutPage() {
                       placeholder="Weight"
                       value={set.weight}
                       onChange={(e) => updateSet(exercise.id, set.id, 'weight', e.target.value)}
+                      className="bg-background"
                     />
                      <Select
                         value={set.unit}
                         onValueChange={(value: 'lbs' | 'kg') => updateSet(exercise.id, set.id, 'unit', value)}
                       >
-                        <SelectTrigger id={`set-unit-${set.id}`}>
+                        <SelectTrigger id={`set-unit-${set.id}`} className="bg-background">
                           <SelectValue placeholder="Unit" />
                         </SelectTrigger>
                         <SelectContent>
@@ -222,17 +226,17 @@ export default function LogWorkoutPage() {
             </CardContent>
           </Card>
         ))}
-        <div className="flex justify-between items-center">
+        <div className="flex justify-between items-center mt-6">
           <Button variant="secondary" onClick={addExercise}>
             <PlusCircle className="mr-2 h-4 w-4" /> Add Exercise
           </Button>
-          <Button size="lg" onClick={handleFinishWorkout} disabled={isSubmitting}>
+          <Button size="lg" onClick={handleFinishWorkout} disabled={isSubmitting} className="bg-primary hover:bg-primary/90">
             {isSubmitting ? (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             ) : (
               <Send className="mr-2 h-4 w-4" />
             )}
-            Finish & Analyze Workout
+            Finish & Analyze
           </Button>
         </div>
       </div>

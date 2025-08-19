@@ -82,7 +82,7 @@ export default function ProfilePage() {
        <main className="flex-1 p-4 md:p-6 lg:p-8">
           <div className="max-w-2xl mx-auto space-y-6">
             <Skeleton className="h-8 w-1/3" />
-            <Card>
+            <Card className="bg-secondary">
               <CardHeader>
                 <Skeleton className="h-6 w-1/4" />
                 <Skeleton className="h-4 w-1/2" />
@@ -112,7 +112,7 @@ export default function ProfilePage() {
         <div className="flex justify-between items-center">
           <h1 className="text-3xl font-bold tracking-tight">Your Profile</h1>
         </div>
-        <Card>
+        <Card className="bg-secondary">
           <CardHeader>
             <CardTitle>Profile Details</CardTitle>
             <CardDescription>Manage your personal information and preferences.</CardDescription>
@@ -148,7 +148,7 @@ export default function ProfilePage() {
                 </div>
               </div>
 
-               <Card>
+               <Card className="bg-background">
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-sm font-medium">Workout Streak</CardTitle>
                     <Flame className="h-5 w-5 text-primary" />
@@ -163,17 +163,17 @@ export default function ProfilePage() {
 
               <div className="space-y-2">
                 <Label htmlFor="name">Full Name</Label>
-                <Input id="name" value={name} onChange={(e) => setName(e.target.value)} />
+                <Input id="name" value={name} onChange={(e) => setName(e.target.value)} className="bg-background" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">Email Address</Label>
-                <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="bg-background" />
               </div>
                <div className="space-y-2">
                 <Label htmlFor="phone">Phone Number</Label>
-                <Input id="phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="e.g. +1 123 456 7890" />
+                <Input id="phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="e.g. +1 123 456 7890" className="bg-background" />
               </div>
-              <Button type="submit">Save Changes</Button>
+              <Button type="submit" className="bg-primary hover:bg-primary/90">Save Changes</Button>
             </form>
           </CardContent>
         </Card>

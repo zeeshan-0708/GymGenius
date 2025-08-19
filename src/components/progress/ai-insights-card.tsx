@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -33,15 +34,15 @@ export function AiInsightsCard() {
   };
 
   return (
-    <Card>
+    <Card className="bg-secondary">
       <CardHeader>
-        <CardTitle>Long-Term Progress Analysis</CardTitle>
+        <CardTitle>AI-Powered Insights</CardTitle>
         <CardDescription>
           Get a comprehensive analysis of your workout history to understand trends, plateaus, and opportunities for growth.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <Button onClick={handleGenerateInsights} disabled={isLoading || !isLoaded || workouts.length < 2}>
+        <Button onClick={handleGenerateInsights} disabled={isLoading || !isLoaded || workouts.length < 2} className="w-full md:w-auto bg-primary hover:bg-primary/90">
           {isLoading ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           ) : (
@@ -51,7 +52,7 @@ export function AiInsightsCard() {
         </Button>
 
         {workouts.length < 2 && isLoaded && (
-          <Alert>
+          <Alert variant="destructive" className="bg-yellow-900/50 border-yellow-500 text-yellow-300">
             <AlertTitle>Not Enough Data</AlertTitle>
             <AlertDescription>You need to log at least two workouts to generate a progress analysis.</AlertDescription>
           </Alert>

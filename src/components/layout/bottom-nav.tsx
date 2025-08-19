@@ -18,21 +18,24 @@ export function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <footer className="fixed bottom-0 left-0 right-0 bg-white border-t z-50">
+    <footer className="fixed bottom-0 left-0 right-0 bg-secondary border-t z-50">
       <nav className="flex justify-around items-center h-16 max-w-md mx-auto">
         {navItems.map((item) => {
-          const isActive = pathname === item.href;
+          const isActive = pathname.startsWith(item.href);
           return (
             <Link
               key={item.href}
               href={item.href}
-              className="flex flex-col items-center gap-1 text-gray-500"
+              className={cn(
+                "flex flex-col items-center justify-center gap-1 text-muted-foreground w-16 h-16 rounded-full transition-all duration-300",
+                isActive && 'text-primary -translate-y-2 bg-primary/10'
+                )}
             >
               <item.icon className={cn('h-6 w-6', isActive && 'text-primary')} />
                <span
                 className={cn(
                   'text-xs font-medium',
-                  isActive ? 'text-primary' : 'text-gray-500'
+                  isActive ? 'text-primary' : 'text-muted-foreground'
                 )}
               >
                 {item.label}

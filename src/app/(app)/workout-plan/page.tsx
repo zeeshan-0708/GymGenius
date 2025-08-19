@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -147,7 +146,7 @@ const PlanAccordion = ({ plan }: { plan: typeof muscleGainPlan }) => (
 export default function WorkoutPlanPage() {
   return (
     <div className='space-y-4'>
-       <Card>
+       <Card className="bg-secondary">
           <CardHeader>
             <CardTitle>7-Day Muscle Gain Plan</CardTitle>
             <CardDescription>A schedule designed for hypertrophy and strength development.</CardDescription>
@@ -156,7 +155,7 @@ export default function WorkoutPlanPage() {
               <PlanAccordion plan={muscleGainPlan} />
           </CardContent>
         </Card>
-       <Card>
+       <Card className="bg-secondary">
           <CardHeader>
             <CardTitle>7-Day Fat Loss Plan</CardTitle>
             <CardDescription>This plan focuses on high-intensity interval training (HIIT) and circuits to maximize calorie burn.</CardDescription>

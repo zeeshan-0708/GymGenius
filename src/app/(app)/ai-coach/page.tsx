@@ -45,7 +45,7 @@ export default function AiCoachPage() {
 
   return (
     <div className="space-y-6">
-        <Card>
+        <Card className="bg-secondary">
           <CardHeader>
             <CardTitle>Ask a Question</CardTitle>
             <CardDescription>
@@ -60,8 +60,9 @@ export default function AiCoachPage() {
               onChange={(e) => setQuestion(e.target.value)}
               rows={4}
               disabled={isLoading}
+              className="bg-background"
             />
-            <Button onClick={handleAskQuestion} disabled={isLoading} className="w-full">
+            <Button onClick={handleAskQuestion} disabled={isLoading} className="w-full bg-primary hover:bg-primary/90">
               {isLoading ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               ) : (
@@ -79,7 +80,7 @@ export default function AiCoachPage() {
         )}
 
         {answer && (
-          <Card>
+          <Card className="bg-secondary">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Sparkles className="h-5 w-5 text-primary" />

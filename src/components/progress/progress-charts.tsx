@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useMemo } from 'react';
@@ -38,7 +39,7 @@ export function ProgressCharts() {
 
   if (!isLoaded) {
     return (
-      <Card>
+      <Card className="bg-secondary">
         <CardHeader>
           <Skeleton className="h-6 w-1/2" />
           <Skeleton className="h-4 w-1/3 mt-2" />
@@ -52,7 +53,7 @@ export function ProgressCharts() {
 
   if (workouts.length === 0) {
     return (
-        <Card>
+        <Card className="bg-secondary">
             <CardHeader>
                 <CardTitle>Workout Volume</CardTitle>
                 <CardDescription>No data to display. Log a workout to see your progress.</CardDescription>
@@ -65,7 +66,7 @@ export function ProgressCharts() {
   }
 
   return (
-    <Card>
+    <Card className="bg-secondary">
       <CardHeader>
         <CardTitle>Total Workout Volume Over Time</CardTitle>
         <CardDescription>
