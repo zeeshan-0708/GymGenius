@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -6,6 +7,7 @@ import { Skeleton } from './ui/skeleton';
 import { authService } from '@/lib/auth-service';
 
 const AUTH_ROUTES = ['/login', '/signup', '/forgot-password'];
+const PUBLIC_ROUTES = [...AUTH_ROUTES, '/'];
 
 export function AuthGuard({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -14,6 +16,12 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    // Check if the API key is present. If not, we are in a loading state.
+    if (!process.env.NEXT_PUBLIC_FIREBASE_API_KEY) {
+      setIsLoading(true);
+      return;
+    }
+
     const unsubscribe = authService.onAuthStateChange((user) => {
       const isAuthRoute = AUTH_ROUTES.includes(pathname);
       
