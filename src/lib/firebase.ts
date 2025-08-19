@@ -15,11 +15,13 @@ const firebaseConfig = {
 
 // Initialize Firebase
 let app;
+// Check if Firebase has already been initialized
 if (!getApps().length) {
-    if (!firebaseConfig.apiKey) {
-        throw new Error("Missing Firebase API Key. Please set NEXT_PUBLIC_FIREBASE_API_KEY in your .env file");
+    if (firebaseConfig.apiKey) {
+        app = initializeApp(firebaseConfig);
+    } else {
+        console.error("Firebase API Key is missing. Make sure NEXT_PUBLIC_FIREBASE_API_KEY is set in your .env file and next.config.ts");
     }
-    app = initializeApp(firebaseConfig);
 } else {
     app = getApp();
 }
