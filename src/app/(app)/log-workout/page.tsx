@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Header } from '@/components/layout/header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -120,113 +119,111 @@ export default function LogWorkoutPage() {
   }
 
   return (
-    <div className="flex min-h-screen w-full flex-col">
-      <Header title="Log New Workout" />
-      <main className="flex-1 p-4 md:p-6 lg:p-8">
-        <div className="max-w-4xl mx-auto space-y-8">
-            <Card>
-                <CardHeader>
-                    <CardTitle>Your Fitness Goal</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <Label htmlFor="user-goals">Describe your primary goal for this workout session.</Label>
-                     <Input
-                        id="user-goals"
-                        value={userGoals}
-                        onChange={(e) => setUserGoals(e.target.value)}
-                        placeholder="e.g., Build muscle, lose fat, improve cardio"
-                        className="mt-2"
-                    />
-                </CardContent>
-            </Card>
-
-          {exercises.map((exercise, exIndex) => (
-            <Card key={exercise.id}>
-              <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle>Exercise #{exIndex + 1}</CardTitle>
-                <Button variant="ghost" size="icon" onClick={() => removeExercise(exercise.id)}>
-                  <Trash2 className="h-4 w-4 text-destructive" />
-                </Button>
+    <main className="flex-1 p-4 md:p-6 lg:p-8">
+      <div className="max-w-4xl mx-auto space-y-8">
+          <h1 className="text-3xl font-bold tracking-tight">Log New Workout</h1>
+          <Card>
+              <CardHeader>
+                  <CardTitle>Your Fitness Goal</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor={`ex-name-${exercise.id}`}>Exercise Name</Label>
+              <CardContent>
+                  <Label htmlFor="user-goals">Describe your primary goal for this workout session.</Label>
                     <Input
-                      id={`ex-name-${exercise.id}`}
-                      placeholder="e.g., Bench Press"
-                      value={exercise.name}
-                      onChange={(e) => updateExercise(exercise.id, 'name', e.target.value)}
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor={`ex-bodypart-${exercise.id}`}>Body Part</Label>
-                    <Input
-                      id={`ex-bodypart-${exercise.id}`}
-                      placeholder="e.g., Chest"
-                      value={exercise.bodyPart}
-                      onChange={(e) => updateExercise(exercise.id, 'bodyPart', e.target.value)}
-                    />
-                  </div>
-                </div>
-                {/* Sets */}
-                <div className="space-y-2">
-                  {exercise.sets.map((set, setIndex) => (
-                    <div key={set.id} className="grid grid-cols-3 md:grid-cols-[1fr_1fr_1fr_auto] gap-2 items-center">
-                      <Label className="md:hidden col-span-3">Set {setIndex + 1}</Label>
-                      <div>
-                        <Label htmlFor={`set-reps-${set.id}`} className="hidden md:block">Reps</Label>
-                        <Input
-                          id={`set-reps-${set.id}`}
-                          type="number"
-                          placeholder="Reps"
-                          value={set.reps}
-                          onChange={(e) => updateSet(exercise.id, set.id, 'reps', e.target.value)}
-                        />
-                      </div>
-                      <div>
-                        <Label htmlFor={`set-weight-${set.id}`} className="hidden md:block">Weight (lbs)</Label>
-                        <Input
-                          id={`set-weight-${set.id}`}
-                          type="number"
-                          placeholder="Weight"
-                          value={set.weight}
-                          onChange={(e) => updateSet(exercise.id, set.id, 'weight', e.target.value)}
-                        />
-                      </div>
-                      <div className="hidden md:block"></div>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="self-end"
-                        onClick={() => removeSet(exercise.id, set.id)}
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  ))}
-                </div>
-                <Button variant="outline" size="sm" onClick={() => addSet(exercise.id)}>
-                  <PlusCircle className="mr-2 h-4 w-4" /> Add Set
-                </Button>
+                      id="user-goals"
+                      value={userGoals}
+                      onChange={(e) => setUserGoals(e.target.value)}
+                      placeholder="e.g., Build muscle, lose fat, improve cardio"
+                      className="mt-2"
+                  />
               </CardContent>
-            </Card>
-          ))}
-          <div className="flex justify-between items-center">
-            <Button variant="secondary" onClick={addExercise}>
-              <PlusCircle className="mr-2 h-4 w-4" /> Add Exercise
-            </Button>
-            <Button size="lg" onClick={handleFinishWorkout} disabled={isSubmitting}>
-              {isSubmitting ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              ) : (
-                <Send className="mr-2 h-4 w-4" />
-              )}
-              Finish & Analyze Workout
-            </Button>
-          </div>
+          </Card>
+
+        {exercises.map((exercise, exIndex) => (
+          <Card key={exercise.id}>
+            <CardHeader className="flex flex-row items-center justify-between">
+              <CardTitle>Exercise #{exIndex + 1}</CardTitle>
+              <Button variant="ghost" size="icon" onClick={() => removeExercise(exercise.id)}>
+                <Trash2 className="h-4 w-4 text-destructive" />
+              </Button>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid md:grid-cols-2 gap-4">
+                <div>
+                  <Label htmlFor={`ex-name-${exercise.id}`}>Exercise Name</Label>
+                  <Input
+                    id={`ex-name-${exercise.id}`}
+                    placeholder="e.g., Bench Press"
+                    value={exercise.name}
+                    onChange={(e) => updateExercise(exercise.id, 'name', e.target.value)}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor={`ex-bodypart-${exercise.id}`}>Body Part</Label>
+                  <Input
+                    id={`ex-bodypart-${exercise.id}`}
+                    placeholder="e.g., Chest"
+                    value={exercise.bodyPart}
+                    onChange={(e) => updateExercise(exercise.id, 'bodyPart', e.target.value)}
+                  />
+                </div>
+              </div>
+              {/* Sets */}
+              <div className="space-y-2">
+                {exercise.sets.map((set, setIndex) => (
+                  <div key={set.id} className="grid grid-cols-3 md:grid-cols-[1fr_1fr_1fr_auto] gap-2 items-center">
+                    <Label className="md:hidden col-span-3">Set {setIndex + 1}</Label>
+                    <div>
+                      <Label htmlFor={`set-reps-${set.id}`} className="hidden md:block">Reps</Label>
+                      <Input
+                        id={`set-reps-${set.id}`}
+                        type="number"
+                        placeholder="Reps"
+                        value={set.reps}
+                        onChange={(e) => updateSet(exercise.id, set.id, 'reps', e.target.value)}
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor={`set-weight-${set.id}`} className="hidden md:block">Weight (lbs)</Label>
+                      <Input
+                        id={`set-weight-${set.id}`}
+                        type="number"
+                        placeholder="Weight"
+                        value={set.weight}
+                        onChange={(e) => updateSet(exercise.id, set.id, 'weight', e.target.value)}
+                      />
+                    </div>
+                    <div className="hidden md:block"></div>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="self-end"
+                      onClick={() => removeSet(exercise.id, set.id)}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+              <Button variant="outline" size="sm" onClick={() => addSet(exercise.id)}>
+                <PlusCircle className="mr-2 h-4 w-4" /> Add Set
+              </Button>
+            </CardContent>
+          </Card>
+        ))}
+        <div className="flex justify-between items-center">
+          <Button variant="secondary" onClick={addExercise}>
+            <PlusCircle className="mr-2 h-4 w-4" /> Add Exercise
+          </Button>
+          <Button size="lg" onClick={handleFinishWorkout} disabled={isSubmitting}>
+            {isSubmitting ? (
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            ) : (
+              <Send className="mr-2 h-4 w-4" />
+            )}
+            Finish & Analyze Workout
+          </Button>
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
