@@ -30,13 +30,13 @@ class AuthService {
   // --- Core Auth Methods ---
 
   async signUpWithEmail(formData: SignUpForm): Promise<User> {
-    const userCredential = await createUserWithEmailAndPassword(this.auth, formData.email, formData.password);
+    const userCredential = await createUserWithEmailAndPassword(this.auth, formData.email, formData.password!);
     await updateProfile(userCredential.user, { displayName: formData.name });
     return userCredential.user;
   }
   
   async signInWithEmail(formData: LoginForm): Promise<User> {
-    const userCredential = await signInWithEmailAndPassword(this.auth, formData.email, formData.password);
+    const userCredential = await signInWithEmailAndPassword(this.auth, formData.email, formData.password!);
     return userCredential.user;
   }
 
