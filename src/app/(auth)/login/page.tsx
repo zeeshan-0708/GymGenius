@@ -25,13 +25,31 @@ export default function LoginPage() {
       });
       return;
     }
-    // In a real app, you'd handle authentication here.
-    // For this prototype, we'll just show a success message and redirect.
-    toast({
-        title: 'Login Successful',
-        description: 'Welcome back!',
-    })
-    router.push('/dashboard');
+
+    const storedUser = localStorage.getItem('gym-genius-user');
+    if (storedUser) {
+        const user = JSON.parse(storedUser);
+        if (user.email === email && user.password === password) {
+            localStorage.setItem('gym-genius-isLoggedIn', 'true');
+            toast({
+                title: 'Login Successful',
+                description: 'Welcome back!',
+            });
+            router.push('/dashboard');
+        } else {
+             toast({
+                variant: 'destructive',
+                title: 'Invalid Credentials',
+                description: 'The email or password you entered is incorrect.',
+            });
+        }
+    } else {
+        toast({
+            variant: 'destructive',
+            title: 'No Account Found',
+            description: 'Please sign up to create an account.',
+        });
+    }
   };
 
   return (

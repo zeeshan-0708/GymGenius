@@ -2,6 +2,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Label } from '@/components/ui/label';
@@ -10,10 +11,11 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { useWorkouts } from '@/hooks/use-workouts';
 import { differenceInCalendarDays } from 'date-fns';
-import { Flame } from 'lucide-react';
+import { Flame, LogOut } from 'lucide-react';
 
 export default function ProfilePage() {
   const { toast } = useToast();
+  const router = useRouter();
   const { workouts } = useWorkouts();
   const [name, setName] = useState('Alex Doe');
   const [email, setEmail] = useState('alex.doe@example.com');
@@ -25,12 +27,14 @@ export default function ProfilePage() {
 
   useEffect(() => {
     // Simulate loading user data
-    const storedName = localStorage.getItem('gym-genius-username');
-    const storedEmail = localStorage.getItem('gym-genius-email');
+    const storedUserRaw = localStorage.getItem('gym-genius-user');
+    if (storedUserRaw) {
+        const storedUser = JSON.parse(storedUserRaw);
+        setName(storedUser.name || 'Alex Doe');
+        setEmail(storedUser.email || 'alex.doe@example.com');
+    }
     const storedPhone = localStorage.getItem('gym-genius-phone');
     const storedAvatar = localStorage.getItem('gym-genius-avatar');
-    if (storedName) setName(storedName);
-    if (storedEmail) setEmail(storedEmail);
     if (storedPhone) setPhone(storedPhone);
     if (storedAvatar) setAvatar(storedAvatar);
 
@@ -60,8 +64,12 @@ export default function ProfilePage() {
 
   const handleSaveChanges = (e: React.FormEvent) => {
     e.preventDefault();
-    localStorage.setItem('gym-genius-username', name);
-    localStorage.setItem('gym-genius-email', email);
+    const storedUserRaw = localStorage.getItem('gym-genius-user');
+    const user = storedUserRaw ? JSON.parse(storedUserRaw) : {};
+    user.name = name;
+    user.email = email;
+
+    localStorage.setItem('gym-genius-user', JSON.stringify(user));
     localStorage.setItem('gym-genius-phone', phone);
     localStorage.setItem('gym-genius-avatar', avatar);
     toast({
@@ -83,11 +91,26 @@ export default function ProfilePage() {
     }
   };
 
+  const handleLogout = () => {
+    localStorage.removeItem('gym-genius-isLoggedIn');
+    toast({
+      title: 'Logged Out',
+      description: 'You have been successfully logged out.',
+    });
+    router.push('/login');
+  }
+
 
   return (
     <main className="flex-1 p-4 md:p-6 lg:p-8">
       <div className="max-w-2xl mx-auto space-y-6">
-        <h1 className="text-3xl font-bold tracking-tight">Your Profile</h1>
+        <div className="flex justify-between items-center">
+          <h1 className="text-3xl font-bold tracking-tight">Your Profile</h1>
+          <Button variant="outline" onClick={handleLogout}>
+            <LogOut className="mr-2 h-4 w-4" />
+            Logout
+          </Button>
+        </div>
         <Card>
           <CardHeader>
             <CardTitle>Profile Details</CardTitle>

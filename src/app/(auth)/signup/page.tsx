@@ -26,9 +26,13 @@ export default function SignupPage() {
       });
       return;
     }
-    // In a real app, you'd handle user creation here.
-    // For this prototype, we'll just show a success message and redirect.
-    localStorage.setItem('gym-genius-username', name);
+    
+    // In a real app, you'd check for existing users in a database.
+    // For this prototype, we'll overwrite if a user exists.
+    const user = { name, email, password };
+    localStorage.setItem('gym-genius-user', JSON.stringify(user));
+    localStorage.setItem('gym-genius-isLoggedIn', 'true');
+
     toast({
         title: 'Account Created',
         description: 'Welcome to Gym Genius!',
