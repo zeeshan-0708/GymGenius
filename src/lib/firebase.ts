@@ -31,3 +31,4 @@ const googleProvider = new GoogleAuthProvider();
 
 
 export { app, auth, googleProvider };
+
