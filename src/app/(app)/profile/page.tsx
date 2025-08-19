@@ -2,7 +2,6 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Label } from '@/components/ui/label';
@@ -11,16 +10,14 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { useWorkouts } from '@/hooks/use-workouts';
 import { differenceInCalendarDays } from 'date-fns';
-import { Flame, LogOut } from 'lucide-react';
+import { Flame } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import { authService } from '@/lib/auth-service';
 
 export default function ProfilePage() {
   const { toast } = useToast();
-  const router = useRouter();
   const { workouts } = useWorkouts();
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+  const [name, setName] = useState('Alex Doe');
+  const [email, setEmail] = useState('alex.doe@example.com');
   const [phone, setPhone] = useState('');
   const [avatar, setAvatar] = useState('https://placehold.co/100x100.png');
   const [streak, setStreak] = useState(0);
@@ -28,20 +25,10 @@ export default function ProfilePage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const unsubscribe = authService.onAuthStateChange(user => {
-      if (user) {
-        setName(user.displayName || 'Alex Doe');
-        setEmail(user.email || 'alex.doe@example.com');
-        setAvatar(user.photoURL || 'https://placehold.co/100x100.png');
-        
-        // Load phone from local storage, as it's not in firebase auth
-        const storedPhone = localStorage.getItem(`gym-genius-phone-${user.uid}`);
-        if(storedPhone) setPhone(storedPhone);
-
-      }
-       setIsLoaded(true);
-    });
-    return () => unsubscribe();
+    // Mock loading user data
+    const storedPhone = localStorage.getItem('gym-genius-phone');
+    if(storedPhone) setPhone(storedPhone);
+    setIsLoaded(true);
   }, []);
 
 
@@ -69,12 +56,7 @@ export default function ProfilePage() {
 
   const handleSaveChanges = (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real app, you would update the user's profile in Firebase Auth and your database.
-    // For this prototype, we'll just save the phone number to local storage.
-     const user = authService.getCurrentUser();
-     if (user) {
-      localStorage.setItem(`gym-genius-phone-${user.uid}`, phone);
-    }
+    localStorage.setItem('gym-genius-phone', phone);
     toast({
       title: 'Profile Updated',
       description: 'Your changes have been saved successfully.',
@@ -88,29 +70,12 @@ export default function ProfilePage() {
         if (event.target?.result) {
           const newAvatarUrl = event.target.result as string;
           setAvatar(newAvatarUrl);
-          // In a real app, you would upload this to Firebase Storage and update the user's photoURL.
         }
       };
       reader.readAsDataURL(e.target.files[0]);
     }
   };
 
-  const handleLogout = async () => {
-    try {
-      await authService.signOut();
-      toast({
-        title: 'Logged Out',
-        description: 'You have been successfully logged out.',
-      });
-      router.push('/login');
-    } catch (error) {
-      toast({
-        variant: 'destructive',
-        title: 'Logout Failed',
-        description: 'There was an error logging you out. Please try again.',
-      });
-    }
-  }
 
   if (!isLoaded) {
     return (
@@ -146,10 +111,6 @@ export default function ProfilePage() {
       <div className="max-w-2xl mx-auto space-y-6">
         <div className="flex justify-between items-center">
           <h1 className="text-3xl font-bold tracking-tight">Your Profile</h1>
-          <Button variant="outline" onClick={handleLogout}>
-            <LogOut className="mr-2 h-4 w-4" />
-            Logout
-          </Button>
         </div>
         <Card>
           <CardHeader>
@@ -202,7 +163,7 @@ export default function ProfilePage() {
 
               <div className="space-y-2">
                 <Label htmlFor="name">Full Name</Label>
-                <Input id="name" value={name} onChange={(e) => setName(e.target.value)} disabled />
+                <Input id="name" value={name} onChange={(e) => setName(e.target.value)} />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">Email Address</Label>
