@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Logo } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, LayoutDashboard, PlusSquare, LineChart, User } from 'lucide-react';
+import { Menu, LayoutDashboard, PlusSquare, LineChart, User, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navItems = [
@@ -19,62 +19,73 @@ export function Header() {
   const pathname = usePathname();
 
   const navLinks = (
-    <>
+    <nav className="grid gap-2 text-lg font-medium">
       {navItems.map((item) => (
-        <Button
-          key={item.href}
-          asChild
-          variant={pathname === item.href ? 'secondary' : 'ghost'}
-          className="justify-start"
-        >
-          <Link href={item.href}>
-            <item.icon className="mr-2 h-4 w-4" />
+        <Link
+            key={item.href}
+            href={item.href}
+            className={cn(
+              "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+              pathname === item.href && "text-primary bg-muted"
+            )}
+          >
+            <item.icon className="h-4 w-4" />
             {item.label}
-          </Link>
-        </Button>
+        </Link>
       ))}
-    </>
+    </nav>
   );
 
   return (
-    <header className="sticky top-0 z-50 flex h-16 items-center gap-4 border-b bg-primary px-4 text-primary-foreground md:px-6">
-      <Link href="/dashboard" className="flex items-center gap-2 font-semibold">
+    <header className="sticky top-0 z-50 flex h-16 items-center gap-4 border-b bg-primary px-4 md:px-6">
+       <Link href="/dashboard" className="flex items-center gap-2 font-semibold text-primary-foreground">
         <Logo className="h-6 w-6" />
         <span className="">Gym Genius</span>
       </Link>
-      <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
-        <div className="flex items-center gap-2 ml-auto">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                'transition-colors hover:text-primary-foreground/80',
-                pathname === item.href ? 'text-primary-foreground font-semibold' : 'text-primary-foreground/60'
-              )}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
-      </nav>
-      <Sheet>
-        <SheetTrigger asChild>
-          <Button variant="ghost" size="icon" className="shrink-0 md:hidden ml-auto hover:bg-primary/90 text-primary-foreground">
-            <Menu className="h-5 w-5" />
-            <span className="sr-only">Toggle navigation menu</span>
-          </Button>
-        </SheetTrigger>
-        <SheetContent side="left">
-          <nav className="grid gap-6 text-lg font-medium">
-            <Link href="/dashboard" className="flex items-center gap-2 text-lg font-semibold mb-4">
-              <Logo className="h-6 w-6" />
-              <span>Gym Genius</span>
-            </Link>
-            {navLinks}
-          </nav>
-        </SheetContent>
-      </Sheet>
+      
+      <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
+          <div className="ml-auto flex-1 sm:flex-initial">
+            <nav className="hidden md:flex items-center gap-2">
+                {navItems.map((item) => (
+                    <Link
+                        key={item.href}
+                        href={item.href}
+                        title={item.label}
+                        className={cn(
+                            'flex h-9 w-9 items-center justify-center rounded-lg text-primary-foreground transition-colors hover:text-primary-foreground/80',
+                            pathname === item.href ? 'bg-primary/20' : ''
+                        )}
+                        >
+                        <item.icon className="h-5 w-5" />
+                        <span className="sr-only">{item.label}</span>
+                    </Link>
+                ))}
+            </nav>
+          </div>
+
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="shrink-0 md:hidden ml-auto hover:bg-primary/90 text-primary-foreground">
+                <Menu className="h-5 w-5" />
+                <span className="sr-only">Toggle navigation menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left">
+                <div className="flex h-full max-h-screen flex-col gap-2">
+                    <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
+                        <Link href="/" className="flex items-center gap-2 font-semibold">
+                        <Logo className="h-6 w-6" />
+                        <span className="">Gym Genius</span>
+                        </Link>
+                    </div>
+                    <div className="flex-1">
+                        {navLinks}
+                    </div>
+                </div>
+            </SheetContent>
+          </Sheet>
+      </div>
+
     </header>
   );
 }
