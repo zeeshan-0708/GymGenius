@@ -1,7 +1,5 @@
 
 'use client';
-import { Button } from '@/components/ui/button';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
@@ -11,7 +9,7 @@ export default function OnboardingPage() {
   useEffect(() => {
     // For this template, we'll just redirect to the dashboard.
     // In a real app, you might show this screen only once.
-    router.push('/dashboard');
+    router.push('/login');
   }, [router]);
   
   return (

@@ -22,11 +22,11 @@ export interface Workout {
 
 export type LoginForm = {
   email: string;
-  password: string;
+  password?: string;
 };
 
 export type SignUpForm = {
   name: string;
   email: string;
-  password: string;
+  password?: string;
 };

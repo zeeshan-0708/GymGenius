@@ -10,26 +10,30 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { useWorkouts } from '@/hooks/use-workouts';
 import { differenceInCalendarDays } from 'date-fns';
-import { Flame } from 'lucide-react';
+import { Flame, LogOut } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useAuth } from '@/hooks/use-auth';
 
 export default function ProfilePage() {
   const { toast } = useToast();
   const { workouts } = useWorkouts();
-  const [name, setName] = useState('Alex Doe');
-  const [email, setEmail] = useState('alex.doe@example.com');
+  const { user, signOut, isAuthLoaded } = useAuth();
+  const [name, setName] = useState(user?.displayName || 'Alex Doe');
+  const [email, setEmail] = useState(user?.email || 'alex.doe@example.com');
   const [phone, setPhone] = useState('');
-  const [avatar, setAvatar] = useState('https://placehold.co/100x100.png');
+  const [avatar, setAvatar] = useState(user?.photoURL || 'https://placehold.co/100x100.png');
   const [streak, setStreak] = useState(0);
-  const [isLoaded, setIsLoaded] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    // Mock loading user data
+    if(user) {
+        setName(user.displayName || '');
+        setEmail(user.email || '');
+        setAvatar(user.photoURL || `https://placehold.co/100x100.png`);
+    }
     const storedPhone = localStorage.getItem('gym-genius-phone');
     if(storedPhone) setPhone(storedPhone);
-    setIsLoaded(true);
-  }, []);
+  }, [user]);
 
 
   useEffect(() => {
@@ -56,6 +60,8 @@ export default function ProfilePage() {
 
   const handleSaveChanges = (e: React.FormEvent) => {
     e.preventDefault();
+    // Here you would typically update the user's profile in Firebase Auth
+    // and your database. For now, we'll just show a toast.
     localStorage.setItem('gym-genius-phone', phone);
     toast({
       title: 'Profile Updated',
@@ -70,6 +76,7 @@ export default function ProfilePage() {
         if (event.target?.result) {
           const newAvatarUrl = event.target.result as string;
           setAvatar(newAvatarUrl);
+           // Here you would typically upload the image to Firebase Storage and update the user's photoURL.
         }
       };
       reader.readAsDataURL(e.target.files[0]);
@@ -77,7 +84,7 @@ export default function ProfilePage() {
   };
 
 
-  if (!isLoaded) {
+  if (!isAuthLoaded) {
     return (
        <main className="flex-1 p-4 md:p-6 lg:p-8">
           <div className="max-w-2xl mx-auto space-y-6">
@@ -111,6 +118,10 @@ export default function ProfilePage() {
       <div className="max-w-2xl mx-auto space-y-6">
         <div className="flex justify-between items-center">
           <h1 className="text-3xl font-bold tracking-tight">Your Profile</h1>
+           <Button variant="ghost" onClick={signOut}>
+            <LogOut className="mr-2 h-4 w-4" />
+            Sign Out
+          </Button>
         </div>
         <Card className="bg-secondary">
           <CardHeader>
@@ -167,7 +178,7 @@ export default function ProfilePage() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">Email Address</Label>
-                <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="bg-background" />
+                <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="bg-background" disabled />
               </div>
                <div className="space-y-2">
                 <Label htmlFor="phone">Phone Number</Label>
