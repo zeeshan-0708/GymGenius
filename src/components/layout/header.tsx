@@ -5,13 +5,14 @@ import { usePathname } from 'next/navigation';
 import { Logo } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, LayoutDashboard, PlusSquare, LineChart, User } from 'lucide-react';
+import { Menu, LayoutDashboard, PlusSquare, LineChart, User, CalendarDays } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ModeToggle } from '../mode-toggle';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/log-workout', label: 'Log Workout', icon: PlusSquare },
+  { href: '/workout-plan', label: 'Workout Plan', icon: CalendarDays },
   { href: '/progress', label: 'Progress', icon: LineChart },
   { href: '/profile', label: 'Profile', icon: User },
 ];
