@@ -12,13 +12,16 @@ import { useToast } from '@/hooks/use-toast';
 import { useWorkouts } from '@/hooks/use-workouts';
 import { differenceInCalendarDays } from 'date-fns';
 import { Flame, LogOut } from 'lucide-react';
+import { auth } from '@/lib/firebase';
+import { signOut } from 'firebase/auth';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function ProfilePage() {
   const { toast } = useToast();
   const router = useRouter();
   const { workouts } = useWorkouts();
-  const [name, setName] = useState('Alex Doe');
-  const [email, setEmail] = useState('alex.doe@example.com');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [avatar, setAvatar] = useState('https://placehold.co/100x100.png');
   const [streak, setStreak] = useState(0);
@@ -26,18 +29,24 @@ export default function ProfilePage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    // Simulate loading user data
-    const storedUserRaw = localStorage.getItem('gym-genius-user');
-    if (storedUserRaw) {
-        const storedUser = JSON.parse(storedUserRaw);
-        setName(storedUser.name || 'Alex Doe');
-        setEmail(storedUser.email || 'alex.doe@example.com');
-    }
-    const storedPhone = localStorage.getItem('gym-genius-phone');
-    const storedAvatar = localStorage.getItem('gym-genius-avatar');
-    if (storedPhone) setPhone(storedPhone);
-    if (storedAvatar) setAvatar(storedAvatar);
+    const unsubscribe = auth.onAuthStateChanged(user => {
+      if (user) {
+        setName(user.displayName || 'Alex Doe');
+        setEmail(user.email || 'alex.doe@example.com');
+        setAvatar(user.photoURL || 'https://placehold.co/100x100.png');
+        
+        // Load phone from local storage, as it's not in firebase auth
+        const storedPhone = localStorage.getItem(`gym-genius-phone-${user.uid}`);
+        if(storedPhone) setPhone(storedPhone);
 
+      }
+       setIsLoaded(true);
+    });
+    return () => unsubscribe();
+  }, []);
+
+
+  useEffect(() => {
     // Calculate streak
     if (workouts && workouts.length > 0) {
       const sortedDates = workouts.map(w => new Date(w.date)).sort((a, b) => b.getTime() - a.getTime());
@@ -57,21 +66,15 @@ export default function ProfilePage() {
         setStreak(currentStreak);
       }
     }
-
-
-    setIsLoaded(true);
   }, [workouts]);
 
   const handleSaveChanges = (e: React.FormEvent) => {
     e.preventDefault();
-    const storedUserRaw = localStorage.getItem('gym-genius-user');
-    const user = storedUserRaw ? JSON.parse(storedUserRaw) : {};
-    user.name = name;
-    user.email = email;
-
-    localStorage.setItem('gym-genius-user', JSON.stringify(user));
-    localStorage.setItem('gym-genius-phone', phone);
-    localStorage.setItem('gym-genius-avatar', avatar);
+    // In a real app, you would update the user's profile in Firebase Auth and your database.
+    // For this prototype, we'll just save the phone number to local storage.
+     if (auth.currentUser) {
+      localStorage.setItem(`gym-genius-phone-${auth.currentUser.uid}`, phone);
+    }
     toast({
       title: 'Profile Updated',
       description: 'Your changes have been saved successfully.',
@@ -85,19 +88,56 @@ export default function ProfilePage() {
         if (event.target?.result) {
           const newAvatarUrl = event.target.result as string;
           setAvatar(newAvatarUrl);
+          // In a real app, you would upload this to Firebase Storage and update the user's photoURL.
         }
       };
       reader.readAsDataURL(e.target.files[0]);
     }
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem('gym-genius-isLoggedIn');
-    toast({
-      title: 'Logged Out',
-      description: 'You have been successfully logged out.',
-    });
-    router.push('/login');
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      toast({
+        title: 'Logged Out',
+        description: 'You have been successfully logged out.',
+      });
+      router.push('/login');
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Logout Failed',
+        description: 'There was an error logging you out. Please try again.',
+      });
+    }
+  }
+
+  if (!isLoaded) {
+    return (
+       <main className="flex-1 p-4 md:p-6 lg:p-8">
+          <div className="max-w-2xl mx-auto space-y-6">
+            <Skeleton className="h-8 w-1/3" />
+            <Card>
+              <CardHeader>
+                <Skeleton className="h-6 w-1/4" />
+                <Skeleton className="h-4 w-1/2" />
+              </CardHeader>
+              <CardContent className="space-y-6">
+                  <div className="flex items-center gap-6">
+                     <Skeleton className="h-24 w-24 rounded-full" />
+                      <div className="grid gap-2">
+                        <Skeleton className="h-7 w-48" />
+                        <Skeleton className="h-5 w-64" />
+                      </div>
+                  </div>
+                  <Skeleton className="h-24 w-full" />
+                  <Skeleton className="h-10 w-full" />
+                   <Skeleton className="h-10 w-full" />
+              </CardContent>
+            </Card>
+          </div>
+       </main>
+    )
   }
 
 
@@ -121,8 +161,8 @@ export default function ProfilePage() {
               <div className="flex items-center gap-6">
                 <div className='relative'>
                     <Avatar className="h-24 w-24">
-                        <AvatarImage src={avatar} data-ai-hint="person fitness" alt="@alexdoe" />
-                        <AvatarFallback>AD</AvatarFallback>
+                        <AvatarImage src={avatar} data-ai-hint="person fitness" alt={name} />
+                        <AvatarFallback>{name?.charAt(0).toUpperCase()}</AvatarFallback>
                     </Avatar>
                      <Button
                         type="button"
@@ -162,17 +202,17 @@ export default function ProfilePage() {
 
               <div className="space-y-2">
                 <Label htmlFor="name">Full Name</Label>
-                <Input id="name" value={name} onChange={(e) => setName(e.target.value)} disabled={!isLoaded} />
+                <Input id="name" value={name} onChange={(e) => setName(e.target.value)} disabled />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">Email Address</Label>
-                <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} disabled={!isLoaded} />
+                <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} disabled />
               </div>
                <div className="space-y-2">
                 <Label htmlFor="phone">Phone Number</Label>
-                <Input id="phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} disabled={!isLoaded} placeholder="e.g. +1 123 456 7890" />
+                <Input id="phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="e.g. +1 123 456 7890" />
               </div>
-              <Button type="submit" disabled={!isLoaded}>Save Changes</Button>
+              <Button type="submit">Save Changes</Button>
             </form>
           </CardContent>
         </Card>

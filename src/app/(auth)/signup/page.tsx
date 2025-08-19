@@ -8,6 +8,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
+import { auth, googleProvider } from '@/lib/firebase';
+import { createUserWithEmailAndPassword, signInWithPopup } from 'firebase/auth';
+
 
 export default function SignupPage() {
   const router = useRouter();
@@ -15,8 +18,26 @@ export default function SignupPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSignUp = (e: React.FormEvent) => {
+  const handleGoogleSignIn = async () => {
+    try {
+      await signInWithPopup(auth, googleProvider);
+      toast({
+          title: 'Account Created',
+          description: 'Welcome to Gym Genius!',
+      })
+      router.push('/dashboard');
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Google Sign-In Failed',
+        description: error.message,
+      });
+    }
+  };
+
+  const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
      if (!name || !email || !password) {
       toast({
@@ -26,23 +47,28 @@ export default function SignupPage() {
       });
       return;
     }
+    setIsLoading(true);
     
-    // In a real app, you'd check for existing users in a database.
-    // For this prototype, we'll overwrite if a user exists.
-    const user = { name, email, password };
-    localStorage.setItem('gym-genius-user', JSON.stringify(user));
-    localStorage.setItem('gym-genius-isLoggedIn', 'true');
-
-    toast({
-        title: 'Account Created',
-        description: 'Welcome to Gym Genius!',
-    })
-    router.push('/dashboard');
+    try {
+        await createUserWithEmailAndPassword(auth, email, password);
+        toast({
+            title: 'Account Created',
+            description: 'Welcome to Gym Genius!',
+        })
+        router.push('/dashboard');
+    } catch (error: any) {
+         toast({
+            variant: 'destructive',
+            title: 'Sign Up Failed',
+            description: error.message,
+        });
+    } finally {
+        setIsLoading(false);
+    }
   };
 
   return (
     <div className="w-full max-w-md">
-      <form onSubmit={handleSignUp}>
         <Card>
           <CardHeader className="text-center">
             <CardTitle className="text-2xl">Create an Account</CardTitle>
@@ -50,43 +76,58 @@ export default function SignupPage() {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              <div className="space-y-2">
-                  <Label htmlFor="full-name">Full Name</Label>
-                  <Input 
-                    id="full-name" 
-                    placeholder="Alex Doe" 
-                    required 
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                  />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <Input 
-                  id="email" 
-                  type="email" 
-                  placeholder="m@example.com" 
-                  required 
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
-                <Input 
-                  id="password" 
-                  type="password" 
-                  required 
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-              </div>
-              <Button type="submit" className="w-full">
-                Create Account
-              </Button>
-               <Button variant="outline" className="w-full" type="button">
-                Sign up with Google
-              </Button>
+                 <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isLoading}>
+                    Sign up with Google
+                  </Button>
+                  <div className="relative">
+                    <div className="absolute inset-0 flex items-center">
+                      <span className="w-full border-t" />
+                    </div>
+                    <div className="relative flex justify-center text-xs uppercase">
+                      <span className="bg-background px-2 text-muted-foreground">
+                        Or continue with
+                      </span>
+                    </div>
+                  </div>
+              <form onSubmit={handleSignUp} className="space-y-4">
+                  <div className="space-y-2">
+                      <Label htmlFor="full-name">Full Name</Label>
+                      <Input 
+                        id="full-name" 
+                        placeholder="Alex Doe" 
+                        required 
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        disabled={isLoading}
+                      />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="email">Email</Label>
+                    <Input 
+                      id="email" 
+                      type="email" 
+                      placeholder="m@example.com" 
+                      required 
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      disabled={isLoading}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="password">Password</Label>
+                    <Input 
+                      id="password" 
+                      type="password" 
+                      required 
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      disabled={isLoading}
+                    />
+                  </div>
+                  <Button type="submit" className="w-full" disabled={isLoading}>
+                    Create Account
+                  </Button>
+              </form>
             </div>
             <div className="mt-4 text-center text-sm">
               Already have an account?{' '}
@@ -96,7 +137,6 @@ export default function SignupPage() {
             </div>
           </CardContent>
         </Card>
-      </form>
     </div>
   );
 }
