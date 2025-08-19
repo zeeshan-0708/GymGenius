@@ -1,11 +1,13 @@
 
-import { Header } from '@/components/layout/header';
+import { BottomNav } from '@/components/layout/bottom-nav';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
-      <div className="flex min-h-screen w-full flex-col bg-muted/40">
-        <Header />
-        {children}
+      <div className="flex min-h-screen w-full flex-col bg-white">
+        <main className="flex-1 pb-20">
+          {children}
+        </main>
+        <BottomNav />
       </div>
   );
 }

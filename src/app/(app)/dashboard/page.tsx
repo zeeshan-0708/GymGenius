@@ -1,97 +1,123 @@
 'use client';
 
 import Link from 'next/link';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { FilePlus2, Telescope } from 'lucide-react';
-import { useWorkouts } from '@/hooks/use-workouts';
-import { WorkoutAnalysisCard } from '@/components/dashboard/workout-analysis-card';
-import { Skeleton } from '@/components/ui/skeleton';
-import { ProgressSummaryCard } from '@/components/dashboard/progress-summary-card';
-import { WorkoutTutorials } from '@/components/dashboard/workout-tutorials';
+import { Card, CardContent } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Search, Flame, Clock, PlayCircle } from 'lucide-react';
+import Image from 'next/image';
+import { Progress } from '@/components/ui/progress';
+
+const popularWorkouts = [
+  {
+    title: 'Lower Body Training',
+    calories: '500 Kcal',
+    duration: '50 Min',
+    image: 'https://placehold.co/300x200.png',
+    dataAiHint: 'leg workout',
+    id: 'lower-body'
+  },
+  {
+    title: 'Hand Training',
+    calories: '600 Kcal',
+    duration: '40 Min',
+    image: 'https://placehold.co/300x200.png',
+    dataAiHint: 'hand grip',
+     id: 'hand-training'
+  }
+]
+
+const todayPlan = [
+    {
+        title: 'Push Up',
+        details: '100 Push up a day',
+        progress: 45,
+        level: 'Intermediate',
+        image: 'https://placehold.co/100x100.png',
+        dataAiHint: 'push up'
+    },
+    {
+        title: 'Sit Up',
+        details: '20 Sit up a day',
+        progress: 76,
+        level: 'Beginner',
+        image: 'https://placehold.co/100x100.png',
+        dataAiHint: 'sit up'
+    },
+    {
+        title: 'Knee Push Up',
+        details: '50 Knee push up a day',
+        progress: 25,
+        level: 'Beginner',
+        image: 'https://placehold.co/100x100.png',
+        dataAiHint: 'knee pushup'
+    }
+]
 
 export default function DashboardPage() {
-  const { workouts, isLoaded } = useWorkouts();
-  const latestWorkout = workouts?.[0];
-
   return (
-    <div className="flex flex-1 flex-col">
-      <main className="flex-1 p-4 md:p-6 lg:p-8">
-        <div className="max-w-6xl mx-auto w-full space-y-8">
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight mb-6">Dashboard</h1>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <Card className="lg:col-span-1">
-                <CardHeader>
-                  <CardTitle>Log a New Workout</CardTitle>
-                  <CardDescription>Start tracking your next gym session.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <Button asChild>
-                    <Link href="/log-workout">
-                      <FilePlus2 className="mr-2" />
-                      Start Logging
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
-              <Card className="lg:col-span-1">
-                <CardHeader>
-                  <CardTitle>View Full Progress</CardTitle>
-                  <CardDescription>Analyze your performance in detail.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <Button asChild variant="secondary">
-                    <Link href="/progress">
-                      <Telescope className="mr-2" />
-                      See All Progress
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
-               <ProgressSummaryCard />
-            </div>
-          </div>
-
-          <div>
-              <h2 className="text-2xl font-bold tracking-tight mb-4">Latest Workout Analysis</h2>
-              {!isLoaded ? (
-                <Card>
-                  <CardHeader>
-                    <Skeleton className="h-6 w-1/2" />
-                    <Skeleton className="h-4 w-1/3 mt-2" />
-                  </CardHeader>
-                  <CardContent>
-                    <Skeleton className="h-20 w-full" />
-                  </CardContent>
-                </Card>
-              ) : latestWorkout && latestWorkout.analysis ? (
-                <WorkoutAnalysisCard workout={latestWorkout} />
-              ) : (
-                <Card className="flex flex-col items-center justify-center p-8 text-center">
-                  <CardHeader>
-                    <CardTitle>No Analysis Yet</CardTitle>
-                    <CardDescription>Log a workout to get your first AI-powered analysis.</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <Button asChild>
-                        <Link href="/log-workout">
-                          <FilePlus2 className="mr-2" />
-                          Log Your First Workout
-                        </Link>
-                      </Button>
-                  </CardContent>
-                </Card>
-              )}
-          </div>
-          
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight mb-4">Workout Tutorials</h2>
-            <WorkoutTutorials />
-          </div>
-
+    <div className="flex flex-1 flex-col bg-white text-black p-6 space-y-6">
+      <header className="flex items-center justify-between">
+        <div>
+          <p className="text-gray-500">Good Morning 🔥</p>
+          <h1 className="text-2xl font-bold">Pramuditya Uzumaki</h1>
         </div>
-      </main>
+      </header>
+
+      <div className="relative">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+        <Input placeholder="Search" className="pl-10 bg-gray-100 rounded-full" />
+      </div>
+
+      <section>
+        <h2 className="text-xl font-bold mb-4">Popular Workouts</h2>
+        <div className="flex space-x-4 overflow-x-auto pb-4">
+          {popularWorkouts.map((workout) => (
+             <Link href={`/workout/${workout.id}`} key={workout.title} className="flex-shrink-0 w-2/3">
+                 <Card className="relative rounded-2xl text-white overflow-hidden">
+                    <Image src={workout.image} alt={workout.title} width={300} height={200} className="w-full h-48 object-cover" data-ai-hint={workout.dataAiHint} />
+                    <div className="absolute inset-0 bg-black/40"></div>
+                    <CardContent className="absolute bottom-0 p-4 space-y-2">
+                        <h3 className="text-lg font-bold">{workout.title}</h3>
+                        <div className="flex items-center text-xs space-x-4">
+                            <div className="flex items-center space-x-1">
+                                <Flame size={14} />
+                                <span>{workout.calories}</span>
+                            </div>
+                            <div className="flex items-center space-x-1">
+                                <Clock size={14} />
+                                <span>{workout.duration}</span>
+                            </div>
+                        </div>
+                    </CardContent>
+                    <div className="absolute top-4 right-4 bg-white/30 backdrop-blur-sm rounded-full p-2">
+                        <PlayCircle className="text-white" />
+                    </div>
+                </Card>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+        <section>
+            <h2 className="text-xl font-bold mb-4">Today Plan</h2>
+            <div className="space-y-4">
+                {todayPlan.map((plan, index) => (
+                    <Card key={index} className="flex items-center p-4 rounded-2xl shadow-sm bg-gray-50">
+                        <Image src={plan.image} alt={plan.title} width={64} height={64} className="rounded-lg object-cover" data-ai-hint={plan.dataAiHint} />
+                        <div className="ml-4 flex-grow">
+                            <div className="flex justify-between items-start">
+                                <div>
+                                    <h3 className="font-bold">{plan.title}</h3>
+                                    <p className="text-xs text-gray-500">{plan.details}</p>
+                                </div>
+                                <span className="text-xs font-semibold text-primary-dark bg-primary-light px-2 py-1 rounded-full">{plan.level}</span>
+                            </div>
+                            <Progress value={plan.progress} className="mt-2 h-2" />
+                        </div>
+                    </Card>
+                ))}
+            </div>
+      </section>
     </div>
   );
 }
