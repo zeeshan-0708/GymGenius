@@ -44,14 +44,7 @@ export default function AiCoachPage() {
   };
 
   return (
-    <main className="flex-1 p-4 md:p-6 lg:p-8">
-      <div className="max-w-3xl mx-auto space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">AI Fitness Coach</h1>
-          <p className="text-muted-foreground mt-2">
-            Have a question about fitness, nutrition, or workout techniques? Ask your AI coach!
-          </p>
-        </div>
+    <div className="space-y-6">
         <Card>
           <CardHeader>
             <CardTitle>Ask a Question</CardTitle>
@@ -79,6 +72,12 @@ export default function AiCoachPage() {
           </CardContent>
         </Card>
 
+        {isLoading && (
+            <div className="flex justify-center items-center p-8">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+            </div>
+        )}
+
         {answer && (
           <Card>
             <CardHeader>
@@ -93,6 +92,5 @@ export default function AiCoachPage() {
           </Card>
         )}
       </div>
-    </main>
   );
 }

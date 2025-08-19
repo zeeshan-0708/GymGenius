@@ -1,9 +1,9 @@
 
+
 'use client';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 const muscleGainPlan = [
   {
@@ -146,46 +146,25 @@ const PlanAccordion = ({ plan }: { plan: typeof muscleGainPlan }) => (
 
 export default function WorkoutPlanPage() {
   return (
-    <main className="flex-1 p-4 md:p-6 lg:p-8">
-      <div className="max-w-4xl mx-auto space-y-8">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Workout Plans</h1>
-          <p className="text-muted-foreground mt-2">
-            Select a plan based on your fitness goals. Adjust weights to challenge yourself while maintaining proper form.
-          </p>
-        </div>
-
-        <Tabs defaultValue="muscle-gain">
-            <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="muscle-gain">Muscle Gain</TabsTrigger>
-                <TabsTrigger value="fat-loss">Fat Loss</TabsTrigger>
-            </TabsList>
-            <TabsContent value="muscle-gain">
-                <Card>
-                  <CardHeader>
-                    <CardTitle>7-Day Muscle Gain Plan</CardTitle>
-                    <CardDescription>A schedule designed for hypertrophy and strength development.</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                      <PlanAccordion plan={muscleGainPlan} />
-                  </CardContent>
-                </Card>
-            </TabsContent>
-            <TabsContent value="fat-loss">
-               <Card>
-                  <CardHeader>
-                    <CardTitle>7-Day Fat Loss Plan</CardTitle>
-                    <CardDescription>This plan focuses on high-intensity interval training (HIIT) and circuits to maximize calorie burn.</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                     <PlanAccordion plan={fatLossPlan} />
-                  </CardContent>
-                </Card>
-            </TabsContent>
-        </Tabs>
-      </div>
-    </main>
+    <div className='space-y-4'>
+       <Card>
+          <CardHeader>
+            <CardTitle>7-Day Muscle Gain Plan</CardTitle>
+            <CardDescription>A schedule designed for hypertrophy and strength development.</CardDescription>
+          </CardHeader>
+          <CardContent>
+              <PlanAccordion plan={muscleGainPlan} />
+          </CardContent>
+        </Card>
+       <Card>
+          <CardHeader>
+            <CardTitle>7-Day Fat Loss Plan</CardTitle>
+            <CardDescription>This plan focuses on high-intensity interval training (HIIT) and circuits to maximize calorie burn.</CardDescription>
+          </CardHeader>
+          <CardContent>
+             <PlanAccordion plan={fatLossPlan} />
+          </CardContent>
+        </Card>
+    </div>
   );
 }
-
-    

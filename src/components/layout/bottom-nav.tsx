@@ -1,13 +1,15 @@
+
 'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Compass, BarChart2, User } from 'lucide-react';
+import { Home, Compass, BarChart2, User, Dumbbell } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navItems = [
   { href: '/dashboard', label: 'Home', icon: Home },
   { href: '/explore', label: 'Explore', icon: Compass },
+  { href: '/log-workout', label: 'Log', icon: Dumbbell },
   { href: '/progress', label: 'Progress', icon: BarChart2 },
   { href: '/profile', label: 'Profile', icon: User },
 ];
