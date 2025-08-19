@@ -1,23 +1,22 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import Image from 'next/image';
 
 const tutorials = [
   {
     title: 'The Perfect Squat',
     description: 'Learn the fundamentals of a safe and effective squat to build lower body strength.',
-    image: 'https://placehold.co/600x400.png',
+    video: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
     dataAiHint: 'person squatting'
   },
   {
     title: 'Mastering the Bench Press',
     description: 'Unlock chest, shoulder, and tricep gains with proper bench press technique.',
-    image: 'https://placehold.co/600x400.png',
+    video: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
     dataAiHint: 'person bench-pressing'
   },
   {
     title: 'Deadlift Essentials',
     description: 'A complete guide to one of the best full-body exercises for building raw strength.',
-    image: 'https://placehold.co/600x400.png',
+    video: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
     dataAiHint: 'person deadlifting'
   },
 ];
@@ -29,12 +28,14 @@ export function WorkoutTutorials() {
         <Card key={tutorial.title}>
           <CardHeader>
             <div className="aspect-video relative mb-4">
-                <Image
-                    src={tutorial.image}
-                    alt={tutorial.title}
-                    fill
-                    className="rounded-t-lg object-cover"
-                    data-ai-hint={tutorial.dataAiHint}
+               <video 
+                  src={tutorial.video} 
+                  className="rounded-t-lg object-cover w-full h-full" 
+                  controls 
+                  playsInline
+                  loop
+                  muted
+                  autoPlay
                 />
             </div>
             <CardTitle>{tutorial.title}</CardTitle>
