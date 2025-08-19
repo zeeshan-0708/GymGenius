@@ -17,6 +17,7 @@ export default function ProfilePage() {
   const { workouts } = useWorkouts();
   const [name, setName] = useState('Alex Doe');
   const [email, setEmail] = useState('alex.doe@example.com');
+  const [phone, setPhone] = useState('');
   const [avatar, setAvatar] = useState('https://placehold.co/100x100.png');
   const [streak, setStreak] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -26,9 +27,11 @@ export default function ProfilePage() {
     // Simulate loading user data
     const storedName = localStorage.getItem('gym-genius-username');
     const storedEmail = localStorage.getItem('gym-genius-email');
+    const storedPhone = localStorage.getItem('gym-genius-phone');
     const storedAvatar = localStorage.getItem('gym-genius-avatar');
     if (storedName) setName(storedName);
     if (storedEmail) setEmail(storedEmail);
+    if (storedPhone) setPhone(storedPhone);
     if (storedAvatar) setAvatar(storedAvatar);
 
     // Calculate streak
@@ -59,6 +62,7 @@ export default function ProfilePage() {
     e.preventDefault();
     localStorage.setItem('gym-genius-username', name);
     localStorage.setItem('gym-genius-email', email);
+    localStorage.setItem('gym-genius-phone', phone);
     localStorage.setItem('gym-genius-avatar', avatar);
     toast({
       title: 'Profile Updated',
@@ -140,6 +144,10 @@ export default function ProfilePage() {
               <div className="space-y-2">
                 <Label htmlFor="email">Email Address</Label>
                 <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} disabled={!isLoaded} />
+              </div>
+               <div className="space-y-2">
+                <Label htmlFor="phone">Phone Number</Label>
+                <Input id="phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} disabled={!isLoaded} placeholder="e.g. +1 123 456 7890" />
               </div>
               <Button type="submit" disabled={!isLoaded}>Save Changes</Button>
             </form>
