@@ -10,7 +10,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Loader2, Mail, Lock } from 'lucide-react';
 import { authService } from '@/lib/auth-service';
-import Image from 'next/image';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -52,7 +51,7 @@ export default function LoginPage() {
     }
     setIsLoading(true);
     try {
-        await authService.signInWithEmail({ email, password });
+        await authService.signInWithEmail(email, password);
         toast({
             title: 'Login Successful',
             description: 'Welcome back!',
@@ -111,7 +110,7 @@ export default function LoginPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     disabled={isLoading || isGoogleLoading}
-                    className="pl-10"
+                    className="pl_10"
                   />
                 </div>
               </div>
@@ -172,13 +171,14 @@ export default function LoginPage() {
             </div>
         </div>
         <div className="hidden md:flex w-1/2 bg-primary items-center justify-center p-8">
-            <Image 
-              src="https://placehold.co/800x1000.png" 
-              alt="Animated login illustration"
-              width={800}
-              height={1000}
-              data-ai-hint="person briefcase"
-              className="rounded-xl object-cover"
+            <video 
+              src="http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"
+              className="rounded-xl object-cover w-full h-full" 
+              autoPlay
+              loop
+              muted
+              playsInline
+              data-ai-hint="abstract animation"
             />
         </div>
       </div>
