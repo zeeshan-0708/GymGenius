@@ -14,21 +14,11 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
-let app;
-// Check if Firebase has already been initialized
-if (!getApps().length) {
-    if (firebaseConfig.apiKey) {
-        app = initializeApp(firebaseConfig);
-    } else {
-        console.error("Firebase API Key is missing. Make sure NEXT_PUBLIC_FIREBASE_API_KEY is set in your .env file and next.config.ts");
-    }
-} else {
-    app = getApp();
-}
+// To prevent re-initialization during hot-reloads in development
+const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 
 
 export { app, auth, googleProvider };
-
