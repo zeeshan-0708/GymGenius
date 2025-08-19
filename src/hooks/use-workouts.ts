@@ -6,7 +6,7 @@ import type { Workout } from '@/lib/types';
 const MOCK_WORKOUTS: Workout[] = [
   {
     id: 'workout-1',
-    date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+    date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
     exercises: [
       { id: 'ex-1', name: 'Bench Press', bodyPart: 'Chest', sets: [{ id: 'set-1', reps: 8, weight: 135 }, { id: 'set-2', reps: 6, weight: 145 }] },
       { id: 'ex-2', name: 'Squat', bodyPart: 'Legs', sets: [{ id: 'set-3', reps: 10, weight: 185 }, { id: 'set-4', reps: 8, weight: 205 }] },
@@ -22,6 +22,15 @@ This was a solid full-body workout. You've shown good strength in both upper and
 - Consider adding an accessory exercise for triceps to complement your bench press.
 - For your next leg day, you could try a variation like front squats to target your quads more directly.`,
     userGoals: 'Build muscle and increase strength'
+  },
+  {
+    id: 'workout-2',
+    date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+     exercises: [
+      { id: 'ex-3', name: 'Deadlift', bodyPart: 'Back', sets: [{ id: 'set-5', reps: 5, weight: 225 }, { id: 'set-6', reps: 5, weight: 225 }] },
+      { id: 'ex-4', name: 'Overhead Press', bodyPart: 'Shoulders', sets: [{ id: 'set-7', reps: 8, weight: 95 }, { id: 'set-8', reps: 6, weight: 105 }] },
+    ],
+    userGoals: 'Increase overall strength.'
   }
 ];
 
