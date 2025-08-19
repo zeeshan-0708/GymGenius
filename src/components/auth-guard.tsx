@@ -3,8 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { Skeleton } from './ui/skeleton';
-import { onAuthStateChanged } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { authService } from '@/lib/auth-service';
 
 const AUTH_ROUTES = ['/login', '/signup', '/forgot-password'];
 
@@ -15,7 +14,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
+    const unsubscribe = authService.onAuthStateChange((user) => {
       const isAuthRoute = AUTH_ROUTES.includes(pathname);
       
       if (user) {

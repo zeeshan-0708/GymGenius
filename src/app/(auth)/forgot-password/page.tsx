@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { ArrowLeft } from 'lucide-react';
+import { authService } from '@/lib/auth-service';
 
 export default function ForgotPasswordPage() {
   const router = useRouter();
@@ -16,7 +17,7 @@ export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) {
       toast({
@@ -26,13 +27,21 @@ export default function ForgotPasswordPage() {
       });
       return;
     }
-    // In a real app, this would trigger a backend service to send a reset email.
-    // For this prototype, we'll just show a success message.
-    setIsSubmitted(true);
-    toast({
-      title: 'Check Your Email',
-      description: 'If an account with that email exists, we have sent a password reset link.',
-    });
+    
+    try {
+      await authService.sendPasswordReset(email);
+      setIsSubmitted(true);
+      toast({
+        title: 'Check Your Email',
+        description: 'If an account with that email exists, we have sent a password reset link.',
+      });
+    } catch (error: any) {
+       toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Failed to send password reset email. Please try again.',
+      });
+    }
   };
 
   return (

@@ -12,9 +12,8 @@ import { useToast } from '@/hooks/use-toast';
 import { useWorkouts } from '@/hooks/use-workouts';
 import { differenceInCalendarDays } from 'date-fns';
 import { Flame, LogOut } from 'lucide-react';
-import { auth } from '@/lib/firebase';
-import { signOut } from 'firebase/auth';
 import { Skeleton } from '@/components/ui/skeleton';
+import { authService } from '@/lib/auth-service';
 
 export default function ProfilePage() {
   const { toast } = useToast();
@@ -29,7 +28,7 @@ export default function ProfilePage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const unsubscribe = auth.onAuthStateChanged(user => {
+    const unsubscribe = authService.onAuthStateChange(user => {
       if (user) {
         setName(user.displayName || 'Alex Doe');
         setEmail(user.email || 'alex.doe@example.com');
@@ -72,8 +71,9 @@ export default function ProfilePage() {
     e.preventDefault();
     // In a real app, you would update the user's profile in Firebase Auth and your database.
     // For this prototype, we'll just save the phone number to local storage.
-     if (auth.currentUser) {
-      localStorage.setItem(`gym-genius-phone-${auth.currentUser.uid}`, phone);
+     const user = authService.getCurrentUser();
+     if (user) {
+      localStorage.setItem(`gym-genius-phone-${user.uid}`, phone);
     }
     toast({
       title: 'Profile Updated',
@@ -97,7 +97,7 @@ export default function ProfilePage() {
 
   const handleLogout = async () => {
     try {
-      await signOut(auth);
+      await authService.signOut();
       toast({
         title: 'Logged Out',
         description: 'You have been successfully logged out.',
@@ -206,7 +206,7 @@ export default function ProfilePage() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">Email Address</Label>
-                <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} disabled />
+                <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
               </div>
                <div className="space-y-2">
                 <Label htmlFor="phone">Phone Number</Label>

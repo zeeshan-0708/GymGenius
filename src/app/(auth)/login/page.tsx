@@ -7,12 +7,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
-import { auth, googleProvider } from '@/lib/firebase';
-import { signInWithPopup, signInWithEmailAndPassword } from 'firebase/auth';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Loader2 } from 'lucide-react';
-
+import { authService } from '@/lib/auth-service';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -25,7 +23,7 @@ export default function LoginPage() {
   const handleGoogleSignIn = async () => {
     setIsGoogleLoading(true);
     try {
-      await signInWithPopup(auth, googleProvider);
+      await authService.signInWithGoogle();
       toast({
           title: 'Login Successful',
           description: 'Welcome back!',
@@ -54,7 +52,7 @@ export default function LoginPage() {
     }
     setIsLoading(true);
     try {
-        await signInWithEmailAndPassword(auth, email, password);
+        await authService.signInWithEmail({ email, password });
         toast({
             title: 'Login Successful',
             description: 'Welcome back!',

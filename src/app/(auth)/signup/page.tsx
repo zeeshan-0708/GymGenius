@@ -9,9 +9,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { auth, googleProvider } from '@/lib/firebase';
-import { createUserWithEmailAndPassword, signInWithPopup, updateProfile } from 'firebase/auth';
 import { Loader2 } from 'lucide-react';
+import { authService } from '@/lib/auth-service';
 
 
 export default function SignupPage() {
@@ -26,7 +25,7 @@ export default function SignupPage() {
   const handleGoogleSignIn = async () => {
     setIsGoogleLoading(true);
     try {
-      await signInWithPopup(auth, googleProvider);
+      await authService.signInWithGoogle();
       toast({
           title: 'Account Created',
           description: 'Welcome to Gym Genius!',
@@ -56,9 +55,7 @@ export default function SignupPage() {
     setIsLoading(true);
     
     try {
-        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-        await updateProfile(userCredential.user, { displayName: name });
-        
+        await authService.signUpWithEmail({ name, email, password });
         toast({
             title: 'Account Created',
             description: 'Welcome to Gym Genius!',
