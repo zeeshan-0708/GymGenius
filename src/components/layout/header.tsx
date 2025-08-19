@@ -37,7 +37,7 @@ export function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-50 flex h-16 items-center gap-4 border-b bg-background px-4 md:px-6">
+    <header className="sticky top-0 z-50 flex h-16 items-center gap-4 border-b bg-primary px-4 text-primary-foreground md:px-6">
       <Link href="/dashboard" className="flex items-center gap-2 font-semibold">
         <Logo className="h-6 w-6" />
         <span className="">Gym Genius</span>
@@ -49,8 +49,8 @@ export function Header() {
               key={item.href}
               href={item.href}
               className={cn(
-                'transition-colors hover:text-foreground',
-                pathname === item.href ? 'text-foreground' : 'text-muted-foreground'
+                'transition-colors hover:text-primary-foreground/80',
+                pathname === item.href ? 'text-primary-foreground font-semibold' : 'text-primary-foreground/60'
               )}
             >
               {item.label}
@@ -60,7 +60,7 @@ export function Header() {
       </nav>
       <Sheet>
         <SheetTrigger asChild>
-          <Button variant="outline" size="icon" className="shrink-0 md:hidden ml-auto">
+          <Button variant="ghost" size="icon" className="shrink-0 md:hidden ml-auto hover:bg-primary/90 text-primary-foreground">
             <Menu className="h-5 w-5" />
             <span className="sr-only">Toggle navigation menu</span>
           </Button>
