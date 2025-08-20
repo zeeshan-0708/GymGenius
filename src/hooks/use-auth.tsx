@@ -7,6 +7,8 @@ import {
   createContext,
   useContext,
   ReactNode,
+  Dispatch,
+  SetStateAction,
 } from 'react';
 import { onAuthStateChanged, User } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
@@ -16,6 +18,7 @@ import { useRouter } from 'next/navigation';
 
 interface AuthContextType {
   user: User | null;
+  setUser: Dispatch<SetStateAction<User | null>>;
   isAuthLoaded: boolean;
   signInWithEmail: (formData: LoginForm) => Promise<void>;
   signUpWithEmail: (formData: SignUpForm) => Promise<void>;
@@ -63,6 +66,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const value = {
     user,
+    setUser,
     isAuthLoaded,
     signInWithEmail,
     signUpWithEmail,

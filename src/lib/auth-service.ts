@@ -5,9 +5,11 @@ import {
   signInWithPopup,
   signOut,
   updateProfile,
-  sendPasswordResetEmail
+  sendPasswordResetEmail,
+  type User
 } from 'firebase/auth';
-import { auth, googleProvider } from './firebase';
+import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
+import { auth, googleProvider, storage } from './firebase';
 import type { LoginForm, SignUpForm } from './types';
 
 export const signInWithEmail = async ({ email, password }: LoginForm) => {
@@ -62,3 +64,22 @@ export const sendPasswordReset = async (email: string) => {
         throw new Error(error.message);
     }
 }
+
+export const updateUserProfile = async (user: User, newProfile: { displayName?: string; photoURL?: string; }) => {
+    try {
+        await updateProfile(user, newProfile);
+    } catch (error: any) {
+        throw new Error(error.message);
+    }
+};
+
+export const uploadAvatar = async (userId: string, file: File) => {
+    try {
+        const storageRef = ref(storage, `avatars/${userId}/${file.name}`);
+        const snapshot = await uploadBytes(storageRef, file);
+        const downloadURL = await getDownloadURL(snapshot.ref);
+        return downloadURL;
+    } catch (error: any) {
+        throw new Error(error.message);
+    }
+};

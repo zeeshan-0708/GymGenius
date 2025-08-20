@@ -10,29 +10,35 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { useWorkouts } from '@/hooks/use-workouts';
 import { differenceInCalendarDays } from 'date-fns';
-import { Flame, LogOut } from 'lucide-react';
+import { Flame, LogOut, Loader2 } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAuth } from '@/hooks/use-auth';
+import { updateUserProfile, uploadAvatar } from '@/lib/auth-service';
 
 export default function ProfilePage() {
   const { toast } = useToast();
   const { workouts } = useWorkouts();
-  const { user, signOut, isAuthLoaded } = useAuth();
-  const [name, setName] = useState(user?.displayName || 'Alex Doe');
-  const [email, setEmail] = useState(user?.email || 'alex.doe@example.com');
+  const { user, signOut, isAuthLoaded, setUser: setAuthUser } = useAuth(); // Assuming useAuth exposes setUser
+  
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [avatar, setAvatar] = useState(user?.photoURL || 'https://placehold.co/100x100.png');
+  const [avatar, setAvatar] = useState('');
+  const [avatarFile, setAvatarFile] = useState<File | null>(null);
   const [streak, setStreak] = useState(0);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+  
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if(user) {
-        setName(user.displayName || '');
-        setEmail(user.email || '');
-        setAvatar(user.photoURL || `https://placehold.co/100x100.png`);
+    if (user) {
+      setName(user.displayName || 'Alex Doe');
+      setEmail(user.email || 'alex.doe@example.com');
+      setAvatar(user.photoURL || `https://placehold.co/100x100.png`);
     }
     const storedPhone = localStorage.getItem('gym-genius-phone');
-    if(storedPhone) setPhone(storedPhone);
+    if (storedPhone) setPhone(storedPhone);
   }, [user]);
 
 
@@ -58,28 +64,58 @@ export default function ProfilePage() {
     }
   }, [workouts]);
 
-  const handleSaveChanges = (e: React.FormEvent) => {
+  const handleSaveChanges = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Here you would typically update the user's profile in Firebase Auth
-    // and your database. For now, we'll just show a toast.
-    localStorage.setItem('gym-genius-phone', phone);
-    toast({
-      title: 'Profile Updated',
-      description: 'Your changes have been saved successfully.',
-    });
+    if (!user) return;
+    
+    setIsSaving(true);
+    try {
+      let photoURL = user.photoURL;
+
+      if (avatarFile) {
+        setIsUploading(true);
+        photoURL = await uploadAvatar(user.uid, avatarFile);
+        setIsUploading(false);
+        setAvatarFile(null); // Clear the file after upload
+      }
+
+      await updateUserProfile(user, { displayName: name, photoURL: photoURL || undefined });
+      
+      // Update the user object in the auth context if possible
+      if(setAuthUser) {
+        // This is a bit of a hack, ideal solution would be to get the fresh user object from firebase
+        setAuthUser({...user, displayName: name, photoURL: photoURL });
+      }
+
+      localStorage.setItem('gym-genius-phone', phone);
+      
+      toast({
+        title: 'Profile Updated',
+        description: 'Your changes have been saved successfully.',
+      });
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: `Failed to update profile: ${error.message}`,
+      });
+    } finally {
+      setIsSaving(false);
+      setIsUploading(false);
+    }
   };
 
   const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
+      const file = e.target.files[0];
+      setAvatarFile(file);
       const reader = new FileReader();
       reader.onload = (event) => {
         if (event.target?.result) {
-          const newAvatarUrl = event.target.result as string;
-          setAvatar(newAvatarUrl);
-           // Here you would typically upload the image to Firebase Storage and update the user's photoURL.
+          setAvatar(event.target.result as string);
         }
       };
-      reader.readAsDataURL(e.target.files[0]);
+      reader.readAsDataURL(file);
     }
   };
 
@@ -142,8 +178,9 @@ export default function ProfilePage() {
                         variant="outline"
                         className="absolute bottom-0 right-0"
                         onClick={() => fileInputRef.current?.click()}
+                        disabled={isUploading}
                       >
-                        Edit
+                         {isUploading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Edit"}
                       </Button>
                       <Input
                         type="file"
@@ -174,7 +211,7 @@ export default function ProfilePage() {
 
               <div className="space-y-2">
                 <Label htmlFor="name">Full Name</Label>
-                <Input id="name" value={name} onChange={(e) => setName(e.target.value)} className="bg-background" />
+                <Input id="name" value={name} onChange={(e) => setName(e.target.value)} className="bg-background" disabled={isSaving} />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">Email Address</Label>
@@ -182,9 +219,12 @@ export default function ProfilePage() {
               </div>
                <div className="space-y-2">
                 <Label htmlFor="phone">Phone Number</Label>
-                <Input id="phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="e.g. +1 123 456 7890" className="bg-background" />
+                <Input id="phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="e.g. +1 123 456 7890" className="bg-background" disabled={isSaving} />
               </div>
-              <Button type="submit" className="bg-primary hover:bg-primary/90">Save Changes</Button>
+              <Button type="submit" className="bg-primary hover:bg-primary/90" disabled={isSaving}>
+                {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                Save Changes
+              </Button>
             </form>
           </CardContent>
         </Card>
