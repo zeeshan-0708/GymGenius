@@ -1,7 +1,7 @@
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import WorkoutPlanPage from "../workout-plan/page";
-import AiCoachPage from "../ai-coach/page";
+import WorkoutPlanPage from "@/app/(app)/workout-plan/page";
+import AiCoachPage from "@/app/(app)/ai-coach/page";
 
 export default function ExplorePage() {
   return (
