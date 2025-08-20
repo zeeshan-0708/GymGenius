@@ -58,13 +58,14 @@ export default function SignUpPage() {
       await signUpWithEmail(values);
       toast({ title: "Sign Up Successful", description: "Welcome to Gym Genius!" });
       router.push('/dashboard');
-    } catch (err: any)      setError(err.message);
+    } catch (err: any) {
+      setError(err.message);
     } finally {
       setIsLoading(false);
     }
   };
   
-  if (isAuthLoaded && user) {
+  if (!isAuthLoaded || (isAuthLoaded && user)) {
      return <div className="flex justify-center items-center h-screen"><Loader2 className="h-8 w-8 animate-spin" /></div>;
   }
 
