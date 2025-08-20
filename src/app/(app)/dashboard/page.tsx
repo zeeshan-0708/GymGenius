@@ -1,6 +1,5 @@
-
 'use client';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { Dumbbell, Flame, Flag, TrendingUp, Zap } from 'lucide-react';
 import Link from 'next/link';
 
