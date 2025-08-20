@@ -58,8 +58,7 @@ export default function SignUpPage() {
       await signUpWithEmail(values);
       toast({ title: "Sign Up Successful", description: "Welcome to Gym Genius!" });
       router.push('/dashboard');
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: any)      setError(err.message);
     } finally {
       setIsLoading(false);
     }
@@ -70,7 +69,7 @@ export default function SignUpPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-screen items-center justify-center bg-transparent px-4">
       <div className="w-full max-w-md space-y-8">
         <div className="text-center">
           <Logo className="mx-auto h-12 w-auto text-primary" />
@@ -101,7 +100,7 @@ export default function SignUpPage() {
                 <FormItem>
                   <FormLabel>Full Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="John Doe" {...field} disabled={isLoading} />
+                    <Input placeholder="John Doe" {...field} disabled={isLoading} className="bg-background/80 backdrop-blur-sm" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -114,7 +113,7 @@ export default function SignUpPage() {
                 <FormItem>
                   <FormLabel>Email address</FormLabel>
                   <FormControl>
-                    <Input placeholder="you@example.com" {...field} disabled={isLoading} />
+                    <Input placeholder="you@example.com" {...field} disabled={isLoading} className="bg-background/80 backdrop-blur-sm" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -128,7 +127,7 @@ export default function SignUpPage() {
                   <FormLabel>Password</FormLabel>
                   <FormControl>
                      <div className="relative">
-                        <Input type={showPassword ? 'text' : 'password'} placeholder="••••••••" {...field} disabled={isLoading} />
+                        <Input type={showPassword ? 'text' : 'password'} placeholder="••••••••" {...field} disabled={isLoading} className="bg-background/80 backdrop-blur-sm" />
                         <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute inset-y-0 right-0 flex items-center pr-3">
                            {showPassword ? <EyeOff className="h-5 w-5 text-muted-foreground" /> : <Eye className="h-5 w-5 text-muted-foreground" />}
                         </button>
